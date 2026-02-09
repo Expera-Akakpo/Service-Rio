@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Rio</title>
+    <link rel="icon" type="image/x-icon" href="img/favicon_io/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="abonnement.css">
+    
+</head>
+<body>
+    <!-- Theme -->
+    <div class="dropup theme-toggle">
+        <button class="btn btn-outline-primary rounded-circle" type="button" id="themeDropdown" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+            <span class="theme-icon active" data-theme="light"><i class="fas fa-sun"></i></span>
+            <span class="theme-icon" data-theme="dark"><i class="fas fa-moon"></i></span>
+            <span class="theme-icon" data-theme="auto"><i class="fas fa-circle-half-stroke"></i></span>
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="themeDropdown">
+            <li><a class="dropdown-item theme-option" href="#" data-theme="light">Clair</a></li>
+            <li><a class="dropdown-item theme-option" href="#" data-theme="dark">Sombre</a></li>
+            <li><a class="dropdown-item theme-option" href="#" data-theme="auto">Auto</a></li>
+        </ul>
+    </div>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg" style="position: fixed; top: 0; width: 100%; z-index: 10000000; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px;">
+        <div class="container-fluid">
+            <!-- Logo -->
+            <a class="navbar-brand" href="index.html">
+                <img src="img/logo.jpg" alt="Logo" class="card">
+            </a>
+
+            <!-- Toggler for mobile -->
+            <button class="navbar-toggler p-1 card" style="text-decoration: none !important;" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="navbar-toggler-icon"></i>
+                 
+            </button>
+
+            <!-- Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav" style="border-bottom-left-radius: 10px; border-bottom-right-radius: 10px;  top: 85%;">
+                <!-- localisation -->
+                <div class="d-flex align-items-center" style="border: 1px solid blue; border-radius: 8px; padding:5px 0; margin-right:2px; padding-right:5px; width: max-content;">
+                    <div class="form-check form-switch ms-3">
+                        <input class="form-check-input location-switch" type="checkbox" role="switch">
+                    </div>
+                    <i class="fas fa-map-marker-alt me-2 icon_localisation" style="font-size: 28px; color: black;"></i>
+
+                    <div class="d-flex flex-column justify-content-center" style="line-height: 1; color: blue; font-size: 14px;">
+                        <span class="" style="font-size: 16px;">Localisation</span>
+                        <span class="location-display text-muted" style="font-size: 13px; color: #ffffff;"></span>
+                    </div>
+                </div>
+                <!-- onglet -->
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link lien-nav" href="index.html"><i class="fas fa-home"></i> Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link lien-nav" href="products.html"><i class="fas fa-list"></i> Produits</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link lien-nav" href="profile.html"><i class="fas fa-user"></i> Profil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link lien-nav" href="abonnement.html"><i class="fas fa-credit-card"></i> Abonnement</a>
+                    </li>
+                </ul>
+
+                <!-- MODIFIÉ: Élément de localisation pour le grand écran -->
+                <!-- <div class="d-none d-md-flex align-items-center me-3">
+                    <i class="fas fa-map-marker-alt text-secondary"></i>
+                    <div class="form-check form-switch ms-2">
+                        <input class="form-check-input location-switch" type="checkbox" role="switch">
+                    </div>
+                    <span class="location-display text-muted ms-1"></span>
+                </div> -->
+                
+                <!-- Connexion/Inscription ou Profil/Déconnexion -->
+                <div id="auth-section" class=""></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="container py-5 mt-5">
+        <div class="text-center mb-5 mt-3">
+            <h1 class="fw-bold">Choisissez votre abonnement</h1>
+            <p class="lead text-muted parmois">Accédez à des fonctionnalités exclusives, sans publicité et avec un support prioritaire.</p>
+        </div>
+
+        <div class="row justify-content-center g-4">
+            <!-- Option Mensuelle -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-primary shadow-sm">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Mensuel</h5>
+                        <h2 class="my-3">$1 <small class="text-muted fs-6 parmois">/ mois</small></h2>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Accès complet</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Pas de publicité</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Support prioritaire</li>
+                            <li class="mb-2"><i class="fas fa-times text-danger me-2"></i> Réduction long terme</li>
+                        </ul>
+                        <button class="btn btn-primary btn-lg w-100" onclick="subscribe('monthly')">
+                            S'abonner maintenant
+                        </button>
+                        <div id="paypal-button-container-monthly" class="mt-3" style="display: none;"></div>
+                        <div id="feedback-monthly" class="mt-2"></div> 
+                    </div>
+                </div>
+            </div>
+
+            <!-- Option Trimestrielle -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-warning shadow-sm" style="transform: scale(1.03); z-index: 1;">
+                    <div class="position-absolute top-0 end-0 bg-warning text-white px-3 py-1" style="font-size: 0.8rem; border-radius: 8px;">Économisez 6%</div>
+                    <div>&nbsp;</div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-warning">Trimestriel</h5>
+                        <h2 class="my-3">$2.80 <small class="text-muted fs-6 parmois">/ 3 mois</small></h2>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Tout inclus</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Pas de publicité</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Support prioritaire</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Économie de 6%</li>
+                        </ul>
+                        <button class="btn btn-warning btn-lg text-white w-100" onclick="subscribe('quarterly')">
+                            S'abonner maintenant
+                        </button>
+                        <div id="paypal-button-container-quarterly" class="mt-3" style="display: none;"></div>
+                        <div id="feedback-quarterly" class="mt-2"></div> 
+                    </div>
+                </div>
+            </div>
+
+            <!-- Option Annuelle (meilleure offre) -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-success shadow-sm">
+                    <div class="position-absolute top-0 end-0 bg-success text-white px-3 py-1" style="font-size: 0.8rem; border-radius: 8px;">Économisez 18%</div>
+                    <div>&nbsp;</div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-success">Annuel</h5>
+                        <h2 class="my-3">$11 <small class="text-muted fs-6 parmois parmois">/ an</small></h2>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Accès complet</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Pas de publicité</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Support prioritaire</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Économie maximale</li>
+                        </ul>
+                        <button class="btn btn-success btn-lg w-100" onclick="subscribe('yearly')">
+                            S'abonner maintenant
+                        </button>
+                        <div id="paypal-button-container-yearly" class="mt-3" style="display: none;"></div>
+                        <div id="feedback-yearly" class="mt-2"></div> 
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section FAQ -->
+        <section class="mt-5 pt-4 border-top">
+            <h3 class="text-center mb-4">Questions fréquentes</h3>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq1">
+                        <button class="accordion-button faquiz" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                            Puis-je changer de formule plus tard ?
+                        </button>
+                    </h2>
+                    <div id="collapse1" class="faquiz accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Oui, vous pouvez passer à une formule supérieure à tout moment. Les changements prennent effet au prochain cycle de facturation.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq2">
+                        <button class="faquiz accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                            Puis-je annuler mon abonnement ?
+                        </button>
+                    </h2>
+                    <div id="collapse2" class="faquiz accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Bien sûr. Vous pouvez annuler à tout moment. Vous bénéficierez des services jusqu’à la fin de la période payée.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq3">
+                        <button class="faquiz accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                            Comment suis-je facturé ?
+                        </button>
+                    </h2>
+                    <div id="collapse3" class="faquiz accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Vous êtes facturé selon votre choix : mensuellement, tous les 3 mois ou annuellement. Le paiement est automatique sauf annulation.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container" style="padding-top: 0px !important;">
+            <!-- Newsletter Subscription Section -->
+            <div class="container-fluid" style="background-color: #00000056; color: #fff; padding: 0px 0; border-radius: 10px">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <!-- Texte gauche -->
+                        <div class="col-md-5" style="display: flex; align-items: center;">
+                            <img src="img/newsletter.png" alt="Icon" width="60" height="60" style="margin-right: 10px;">
+                            <div>
+                                <h4 style="display: block;"><strong>Restez en contact</strong></h4>
+                                <small>Inscrivez-vous à notre infolettre pour recevoir nos nouvelles et promotions</small>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <form id="newsletter-form" class="d-flex ">
+                                <input type="email" id="newsletter-email" class="form-control" placeholder="Entrez votre adresse courriel" required 
+                                style="border-radius: 10; border: none; margin-right: 10px;">
+                                <button type="submit" id="newsletter-submit-btn" class="btn" 
+                                    style="border-radius: 0; background-color: #555; color: #fff; border: none;"">
+                                    <span class="btn-text">S'abonner</span>
+                                    <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                </button>
+                            </form>
+                            <div id="newsletter-feedback" class="mt-3" style="min-height: 24px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>&nbsp;</div>
+            <div class="row text-center text-md-start">
+                <!-- Logo & Description -->
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <div class="d-flex align-items-center justify-content-center justify-content-md-start mb-2" style="font-size: 20px;">
+                        <img src="img/logo.jpg" alt="Logo de Service Rio" style="width: 50px; height: 50px; border-radius: 50%; margin-right: 10px;">
+                        <h5 class="mb-0 text-white">Service Rio</h5>
+                    </div>
+                    <p class="text-white-50">Votre plateforme de services en ligne, alliant flexibilité, rapidité et personnalisation.</p>
+                </div>
+
+                <!-- Liens de navigation -->
+                <div class="col-md-3 mb-4 mb-md-0 footer-links">
+                    <h5 class="text-white">Navigation</h5>
+                    <hr class="mb-3" style="width: 60px; background-color: #007bff; height: 2px; border: none; margin: 0 auto 15px 0; margin-left: auto; margin-right: auto; margin-left: 0;@media (min-width: 768px){margin-left:0;}@media (max-width: 767.98px){margin-left:auto;}">
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="products.html">Produits</a></li>
+                        <li><a href="apropos.html">À Propos</a></li>
+                        <li><a href="profile.html">Profil</a></li>
+                        <li><a href="abonnement.html">Abonnement</a></li>
+                    </ul>
+                </div>
+
+                <!-- Recherche par ville -->
+                 <div class="col-md-3 mb-4 mb-md-0 footer-links">
+                    <h5 class="text-white">Recherche par ville</h5>
+                    <hr class="mb-3" style="width: 60px; background-color: #007bff; height: 2px; border: none; margin: 0 auto 15px 0; margin-left: auto; margin-right: auto; margin-left: 0;@media (min-width: 768px){margin-left:0;}@media (max-width: 767.98px){margin-left:auto;}">
+                    <div class="search-wrapper mb-2">
+                        <input type="search" id="citySearch" class="form-control form-control-sm" placeholder="Entrez une ville...">
+                        <div id="citySuggestions" class="suggestions-box"></div>
+                    </div>
+                    <ul>
+                        <li>Puerto Plata</li>
+                        <li>Santiago</li>
+                        <li>Santo Domingo</li>
+                        <li>Autres...</li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Réseaux sociaux -->
+                <div class="col-md-3 footer-contact">
+                    <h5 class="text-white">Contact</h5>
+                     <hr class="mb-3" style="width: 60px; background-color: #007bff; height: 2px; border: none; margin: 0 auto 15px 0; margin-left: auto; margin-right: auto; margin-left: 0;@media (min-width: 768px){margin-left:0;}@media (max-width: 767.98px){margin-left:auto;}">
+                    <p class="text-white-50 mb-2"><i class="fas fa-envelope me-2"></i> Serviciorio@hotmail.com</p>
+                    <div class="social-links mt-3">
+                        <a href="https://wa.me/+1234567890" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://x.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- Copyright -->
+            <div class="row">
+                <hr>
+                <div class="col-12 footer-copyright">
+                    <p class="text-white-50 mb-0">© 2025 Tous droits réservés. Conçu par Expéra AKAKPO.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- sandbox -->
+    <!-- <script src="https://www.paypal.com/sdk/js?client-id=ARAuX7tPfYBgegsPkXxN8tZcpobd8Fir1zXgQA8masMjGqZQSnhvGimMqT3iCOJatjSv3c16sXtWaVEg&currency=USD"></script> -->
+    
+    <!-- live -->
+    <script src="https://www.paypal.com/sdk/js?client-id=Ac7am298OHaohcLNb7KISgVG96Clh7x0Eof-I_r7lZzAtUrPbCoKUl-SF0Vhbu35jH60EdCh0wjqtHpa&currency=USD"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="global.js"></script>
+    <script src="abonnement.js"></script>
+    <script src="theme.js"></script>
+    <script src="newsletter.js"></script>
+</body>

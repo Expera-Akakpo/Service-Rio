@@ -1,0 +1,109 @@
+body {
+    background-color: #f4f7f6;
+    font-family: 'Poppins', sans-serif;
+}
+
+.detail-card {
+    background: white;
+    border-radius: 20px;
+    border: none;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Carrousel */
+#detail-carousel {
+    /* background-color: #fdfdfd; */
+    border-radius: 20px 20 20 20px;
+}
+
+#detail-carousel img, #detail-carousel video {
+    height: 500px;
+    width: 100%;
+    object-fit: contain;
+    /* object-fit: cover; */
+    /* border-radius: 0px 20px 20px 0px; */
+}
+
+/* Personnalisation des boutons du Carrousel */
+.carousel-control-prev, .carousel-control-next {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    opacity: 1;
+}
+
+.carousel-control-prev-icon, .carousel-control-next-icon {
+    filter: invert(1) grayscale(100) brightness(0); /* Rend les flèches noires */
+    width: 20px;
+}
+
+.carousel-control-prev:hover, .carousel-control-next:hover {
+    background: #007bff;
+}
+.carousel-control-prev:hover .carousel-control-prev-icon, 
+.carousel-control-next:hover .carousel-control-next-icon {
+    filter: invert(1) brightness(100); /* Flèches blanches au hover */
+}
+
+/* Texte et Infos */
+.product-info-side {
+    padding: 40px !important;
+}
+
+#det-name {
+    font-weight: 700;
+    color: #2d3436;
+    font-size: 1.8rem;
+}
+
+.price-tag {
+    font-size: 2rem;
+    color: #007bff;
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+.info-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #a0a0a0 !important;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* Vendeur Badge */
+.seller-badge {
+    /* background: #28292b; */
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.seller-badge img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Bouton Commander */
+.btn-order-main {
+    padding: 15px;
+    font-weight: 600;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.hidden { display: none !important; }

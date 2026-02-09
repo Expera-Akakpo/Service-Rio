@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier le Profil - Service Rio</title>
+    <link rel="icon" type="image/x-icon" href="img/favicon_io/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="edit-profile.css">
+    
+</head>
+<body>
+
+    <!-- theme -->
+    <div class="dropup theme-toggle">
+        <button class="btn btn-outline-primary rounded-circle" type="button" id="themeDropdown" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+        <!-- <button class="btn btn-outline-primary dropdown-toggle rounded-circle" type="button" id="themeDropdown" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false"> -->
+            <span class="theme-icon active" data-theme="light"><i class="fas fa-sun"></i></span>
+            <span class="theme-icon" data-theme="dark"><i class="fas fa-moon"></i></span>
+            <span class="theme-icon" data-theme="auto"><i class="fas fa-circle-half-stroke"></i></span>
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="themeDropdown">
+            <li><a class="dropdown-item theme-option" href="#" data-theme="light">Clair</a></li>
+            <li><a class="dropdown-item theme-option" href="#" data-theme="dark">Sombre</a></li>
+            <li><a class="dropdown-item theme-option" href="#" data-theme="auto">Auto</a></li>
+        </ul>
+    </div>
+
+    <!-- Barre de navigation -->
+    <!-- <nav class="navbar navbar-expand-md bg-white shadow-sm" style="position: fixed; top: 0; width: 100%; z-index: 1000;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html"><img src="img/logo.jpg" alt="Logo" class="card"></a>
+            <div id="auth-section"></div>
+        </div>
+    </nav> -->
+
+    <!-- Formulaire de modification -->
+    <!-- <div class="container edit-container"> -->
+    <div class="container-fluid d-flex justify-content-center pt-5 pb-5">
+        <div class="row">
+            <p class="text-center mb-5" style="color: black; font-size: 50px;">Mettez à jour vos informations</p>
+            <div class="col-sm-6">
+                <form id="edit-profile-form" novalidate>
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            Informations Personnelles
+                        </div>
+                        <div class="card-body">
+                            <div class="text-center mb-4">
+                                <img id="avatar-preview" src="https://via.placeholder.com/100" alt="Aperçu de l'avatar" class="avatar-preview">
+                            </div>
+                            
+                            <!-- Champs pour profil simple -->
+                            <div id="simple-profile-fields" style="display: none;">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="">Prénoms</label>
+                                        <input type="text" class="form-control edit-info" id="first-name" placeholder="Prénom">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="">Nom</label>
+                                        <input type="text" class="form-control edit-info" id="last-name" placeholder="Nom">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Champs pour profil entreprise -->
+                            <div id="business-profile-fields" style="display: none;">
+                                <label for="">Nom de l'entreprise</label>
+                                <div class="mb-3">
+                                    <input type="text" class="form-control edit-info" id="company-name" placeholder="Nom de l'entreprise">
+                                </div>
+                            </div>
+                            
+                            <!-- Champs communs -->
+                            <div class="mb-3">
+                                <label for="">Numéro de téléphone</label>
+                                <input type="text" class="form-control edit-info" id="phone-number" placeholder="Numéro de téléphone">
+                            </div>
+                            <div class="mb-3">
+                                <label for="photo-file" class="form-label">Photo / Logo</label>
+                                <input type="file" class="form-control edit-info" id="photo-file" accept="image/png, image/jpeg, image/gif">
+                            </div>
+                            <div class="mb-3" style="display: none;">
+                                <label for="email" class="form-label">E-mail</label>
+                                <input type="email" class="form-control edit-info" id="email" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            Sécurité
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="">Nouveau mot de passe</label>
+                                <input type="password" class="form-control edit-info" id="new-password" placeholder="Nouveau mot de passe">
+                            </div>
+                            <div class="mb-3">
+                                <label for="">Confirmation</label>
+                                <input type="password" class="form-control edit-info" id="confirm-password" placeholder="Confirmer le nouveau mot de passe">
+                            </div>
+                            <hr>
+                            <p class="small indication"><em style="color: red; font-size:medium;">*</em> Laissez vide les champs à ne pas modifier.<br><em style="color: red; font-size:medium;">*</em> Pour enregistrer les modifications, veuillez confirmer votre ancien mot de passe.</p>
+                            <div class="mb-3">
+                                <label for="">Ancien mot de passe</label>
+                                <input type="password" class="form-control edit-info" id="current-password" placeholder="Ancien mot de passe" required></div>
+                        </div>
+                    </div>
+
+                    <!-- Alertes et boutons -->
+                    <div class="mt-4">
+                        <div class="alert alert-success" role="alert" id="success-alert" style="display: none;"></div>
+                        <div class="alert alert-danger" role="alert" id="error-alert" style="display: none;"></div>
+                        <div class="d-flex justify-content-between">
+                            <button href="profile.html" class="btn btn-secondary">
+                                <a href="profile.html" style="text-decoration: none; color: white">Annuler</a>
+                            </button>
+                            <!-- <a href="profile.html" class="btn btn-secondary">Annuler</a> -->
+                            <button type="submit" class="btn btn-primary btn-save" id="save-button">
+                                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" style="display: none;"></span>
+                                Enregistrer
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-sm-6 align-items-center d-flex">
+                <img src="img/logo.jpg" alt="" class="img-fluid" style="">
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="global.js"></script>
+    <script src="edit-profile.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

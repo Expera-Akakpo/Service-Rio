@@ -1,0 +1,92 @@
+body {
+    background-color: #F6EBDD !important;
+    font-family: 'Poppins', sans-serif;
+}
+.navbar-brand img { width: 60px; height: 60px; object-fit: contain; }
+.edit-container {
+    max-width: 700px;
+    margin: 100px auto 40px;
+}
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.card-header {
+    background-color: #04ff0074;
+    border: 1px solid #04ff009c;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #292828;
+
+    /* for me */
+    border-radius: 12px !important;
+    text-align: center;
+    margin-left: 20%;
+    margin-right: 20%;
+    margin-top: 2%;
+    /* width: 80%; */
+    /*  */
+}
+.avatar-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #dee2e6;
+
+    width: 150px;
+    height: 150px;
+}
+.btn-save {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    /* padding: 10px 20px;
+    font-weight: 500; */
+}
+
+/* for me */
+/* Style général du champ */
+input[type="file"].form-control {
+  border: 1px dashed #4d85db;   /* contour en pointillés */
+  border-radius: 10px;          /* arrondi */
+  /* padding: 15px; */
+  background-color: #f9f9f9;    /* fond doux */
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Hover (quand la souris passe dessus) */
+input[type="file"].form-control:hover {
+  background-color: #eef5ff;
+  border-color: #0a58ca;
+}
+
+/* Focus (quand on clique dedans) */
+input[type="file"].form-control:focus {
+  box-shadow: 0 0 8px rgba(13, 110, 253, 0.5);
+  border-color: #0d6efd;
+}
+
+/* Supprimer le texte par défaut "aucun fichier choisi" (optionnel) */
+input[type="file"]::-webkit-file-upload-button {
+  visibility: hidden;
+}
+input[type="file"]::before {
+  content: "Charger une image";
+  display: inline-block;
+  background: #0d6efd;
+  color: white;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+input[type="file"]:hover::before {
+  background: #0a58ca;
+}
+/*  */
+input::placeholder {
+    opacity: 0.6 !important; /* Opacité pour un effet plus léger */
+}
