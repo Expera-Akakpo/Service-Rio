@@ -23,7 +23,7 @@
       </nav>
     </div></div>
     <div class="masthead"><div class="wrap">
-      <a class="logo" href="index.html" aria-label="Service Rio, accueil"><span class="logo-mark"></span><img src="img/logo-rio.png" width="360" height="194" alt=""></a>
+      <a class="logo" href="index.html" aria-label="Service Rio, accueil"><img src="img/logo-rio.png" width="360" height="194" alt=""></a>
       <form class="search" action="products.html" role="search">
         <label class="sr" for="search-cat">Catégorie</label>
         <select id="search-cat" name="type"><option value="">Toutes catégories</option>${cats.map((c) => html`<option value="${c.value}">${t(c.value)}</option>`)}</select>
@@ -51,16 +51,18 @@
         ${cats.map((c) => html`<a href="${catalogUrl({ type: c.value })}">${t(c.value)}</a>`)}
         <a href="entreprises.html">Entreprises</a>
       </nav>
-      <label class="city-pick">${icon('pin')}<span class="sr">Ville</span>
+      <div class="city-pick">
+        <button type="button" class="locate" data-locate title="${t('Utiliser ma position')}" aria-label="Utiliser ma position">${icon('locate')}</button>
+        <label class="sr" for="city-pick">Ville</label>
         <select id="city-pick"><option value="">Toutes les villes</option>${cfg.cities.map((c) => html`<option>${c}</option>`)}</select>
-      </label>
+      </div>
     </div></div>`);
 
   const social = Object.entries({ whatsapp: 'WhatsApp', facebook: 'Facebook', x: 'X', youtube: 'YouTube' }).filter(([k]) => cfg.social[k]);
   put($('#site-footer'), html`
     <div class="wrap foot-grid">
       <div class="foot-brand">
-        <a class="logo" href="index.html" aria-label="Service Rio, accueil"><span class="logo-mark"></span><img src="img/logo-rio.png" width="360" height="194" alt=""></a>
+        <a class="logo" href="index.html" aria-label="Service Rio, accueil"><img src="img/logo-rio.png" width="360" height="194" alt=""></a>
         <p>Petites annonces, services et entreprises en République dominicaine. Service Rio met en relation : le paiement et la remise se règlent entre vous et le vendeur.</p>
         <form id="newsletter" novalidate>
           <label for="newsletter-email">Recevoir les nouveautés par e-mail</label>
@@ -96,6 +98,48 @@
     e.preventDefault();
     location.href = catalogUrl({ q: $('#search-q').value.trim(), type: $('#search-cat').value, city: Rio.getCity() });
   });
+
+  /* Localisation : elle sert seulement à choisir la ville. La position ne quitte pas l'appareil. */
+  const ASKED = 'rio-location-asked', FAR_KM = 120;
+  const wasAsked = () => { try { return localStorage.getItem(ASKED) || Rio.getCity(); } catch (e) { return true; } };
+  const distance = (a, b) => {
+    const rad = Math.PI / 180;
+    const x = (b[1] - a[1]) * rad * Math.cos((a[0] + b[0]) / 2 * rad), y = (b[0] - a[0]) * rad;
+    return 6371 * Math.hypot(x, y);
+  };
+  const locate = (btn) => {
+    if (!navigator.geolocation) { Rio.toast('Votre navigateur ne donne pas la position. Choisissez votre ville dans la liste.', 'error'); return; }
+    btn.disabled = true;
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+      btn.disabled = false;
+      const here = [coords.latitude, coords.longitude];
+      const [city, km] = cfg.cities.map((c) => [c, distance(here, cfg.cityPositions[c])]).sort((a, b) => a[1] - b[1])[0];
+      if (km > FAR_KM) { Rio.toast('Vous êtes loin de nos villes : toutes les annonces restent affichées.'); return; }
+      Rio.setCity(city);
+      cityPick.value = city;
+      if (page === 'home') location.reload();
+      else if (page === 'catalog') cityPick.onchange();
+      else Rio.toast(t('Votre ville : {city}', { city }));
+    }, ({ code }) => {
+      btn.disabled = false;
+      Rio.toast(code === 1 ? 'La localisation est bloquée. Autorisez-la dans votre navigateur ou choisissez votre ville dans la liste.' : 'Position introuvable. Choisissez votre ville dans la liste.', 'error');
+    }, { timeout: 15000, maximumAge: 600000 });
+  };
+  $('.locate').onclick = (e) => locate(e.currentTarget);
+
+  // À la première visite, le site propose d'activer la localisation.
+  if (['home', 'catalog'].includes(page) && navigator.geolocation && !wasAsked()) {
+    const ask = document.createElement('section');
+    ask.className = 'ask-location';
+    ask.setAttribute('aria-label', t('Localisation'));
+    put(ask, html`${icon('pin')}<div><h2>Voir les annonces près de vous ?</h2>
+      <p>Activez la localisation pour afficher votre ville. Votre position reste sur votre appareil.</p>
+      <div class="ask-actions"><button type="button" class="btn btn-primary btn-sm" data-yes-location>Activer la localisation</button><button type="button" class="btn btn-outline btn-sm" data-later>Plus tard</button></div></div>`);
+    document.body.append(ask);
+    const close = () => { try { localStorage.setItem(ASKED, '1'); } catch (e) { /* stockage indisponible */ } ask.remove(); };
+    $('[data-later]', ask).onclick = close;
+    $('[data-yes-location]', ask).onclick = () => { close(); locate($('.locate')); };
+  }
 
   /* Menu des catégories */
   const megaBtn = $('.mega-btn'), mega = $('#mega-panel');
