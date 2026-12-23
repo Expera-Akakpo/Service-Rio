@@ -39,10 +39,14 @@ window.Rio = (function () {
     return formatDate(d);
   };
   const plural = (n, one, many) => `${n.toLocaleString('fr-FR')} ${n > 1 ? many : one}`;
+  /* Numéro au format international, ou '' si l'indicatif manque : mieux vaut masquer
+     le bouton que d'ouvrir une conversation avec un inconnu. */
   const whatsappNumber = (raw) => {
-    let digits = String(raw || '').replace(/\D/g, '').replace(/^00/, '');
-    if (digits.length === 10 && !String(raw).trim().startsWith('+')) digits = cfg.defaultDialCode + digits;
-    return digits.length >= 8 ? digits : '';
+    const text = String(raw || '').trim();
+    const digits = text.replace(/\D/g, '').replace(/^00/, '');
+    if (/^(809|829|849)\d{7}$/.test(digits) && !text.startsWith('+')) return `1${digits}`;
+    const hasDialCode = text.startsWith('+') || text.startsWith('00') || digits.length >= 11;
+    return hasDialCode && digits.length >= 8 && digits.length <= 15 ? digits : '';
   };
   const productUrl = (id) => `product-detail.html?id=${encodeURIComponent(id)}`;
   const sellerUrl = (id) => `avisprofile.html?id=${encodeURIComponent(id)}`;

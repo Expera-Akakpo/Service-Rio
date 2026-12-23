@@ -91,7 +91,7 @@
     let okPhone = true;
     if (form.useWhatsapp.checked && form.whatsapp.value.trim() && !Rio.whatsappNumber(form.whatsapp.value)) {
       okPhone = false;
-      form.whatsapp.closest('.field').querySelector('.field-error').textContent = 'Numéro incomplet. Exemple : +1 809 123 4567.';
+      form.whatsapp.closest('.field').querySelector('.field-error').textContent = 'Ajoutez l\'indicatif du pays. Exemple : +1 809 123 4567.';
     }
     if (!okFields || !media.length || !cities.length || !okPhone) { Rio.setNotice(notice, 'Complétez les champs signalés.'); return; }
     try {

@@ -11,8 +11,6 @@ window.RIO_CONFIG = {
   social: { whatsapp: '', facebook: '', x: '', youtube: '' },
 
   currency: 'RD$',
-  // Indicatif ajouté aux numéros WhatsApp saisis sur 10 chiffres sans indicatif.
-  defaultDialCode: '1',
 
   cities: [
     'Santo Domingo', 'Santiago', 'Puerto Plata', 'La Romana', 'San Pedro de Macorís', 'Higüey',
