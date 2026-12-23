@@ -12,9 +12,9 @@ window.createRioDb = function (cfg) {
   };
   const SESSION = 'rio-session', VISITOR = 'rio-visitor';
 
-  const auth = async (path, body) => {
-    const response = await fetch(authUrl + path, {
-      method: body ? 'POST' : 'GET', credentials: 'include',
+  const auth = async (path, body, { root = authUrl, credentials = 'include' } = {}) => {
+    const response = await fetch(root + path, {
+      method: body ? 'POST' : 'GET', credentials,
       headers: body ? { 'Content-Type': 'application/json' } : {}, body: body && JSON.stringify(body)
     });
     const data = await response.json().catch(() => null);
@@ -38,7 +38,8 @@ window.createRioDb = function (cfg) {
     return session;
   });
   const visitorToken = once(async () => {
-    const { data } = await auth('/token/anonymous');
+    // Sans cookie, donc sans relais : le catalogue reste lisible même si le relais tombe.
+    const { data } = await auth('/token/anonymous', null, { root: cfg.authUrl, credentials: 'omit' });
     save(VISITOR, { token: data.token, until: keepUntil(data.token) });
     return data.token;
   });

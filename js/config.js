@@ -5,7 +5,7 @@ window.RIO_CONFIG = {
   authUrl: 'https://ep-falling-bread-bmuf685q.neonauth.c-18.us-east-1.aws.neon.tech/neondb/auth',
   dataUrl: 'https://ep-falling-bread-bmuf685q.apirest.c-18.us-east-1.aws.neon.tech/neondb/rest/v1',
   functionUrl: 'https://br-orange-forest-bmtgssaf-api.compute.c-18.us-east-1.aws.neon.tech',
-  /* Chemin du site qui relaie les connexions vers authUrl (voir vercel.json et _redirects).
+  /* Chemin du site qui relaie les connexions vers authUrl (voir api/auth.mjs).
      Sans relais, Safari refuse le cookie de session. Mettre '' si l'hébergeur n'en permet pas. */
   authProxy: '/api/auth',
 
