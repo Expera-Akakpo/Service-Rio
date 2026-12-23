@@ -5,7 +5,7 @@ window.RIO_CONFIG = {
   authUrl: 'https://ep-falling-bread-bmuf685q.neonauth.c-18.us-east-1.aws.neon.tech/neondb/auth',
   dataUrl: 'https://ep-falling-bread-bmuf685q.apirest.c-18.us-east-1.aws.neon.tech/neondb/rest/v1',
   functionUrl: 'https://br-orange-forest-bmtgssaf-api.compute.c-18.us-east-1.aws.neon.tech',
-  /* Chemin du site qui relaie les connexions vers authUrl (voir vercel.json et _redirects).
+  /* Chemin du site qui relaie les connexions vers authUrl (voir api/auth.mjs).
      Sans relais, Safari refuse le cookie de session. Mettre '' si l'hébergeur n'en permet pas. */
   authProxy: '/api/auth',
 
@@ -19,6 +19,14 @@ window.RIO_CONFIG = {
     'Santo Domingo', 'Santiago', 'Puerto Plata', 'La Romana', 'San Pedro de Macorís', 'Higüey',
     'La Vega', 'Barahona', 'Bonao', 'San Cristóbal', 'San Francisco de Macorís', 'Pedernales'
   ],
+
+  // Latitude et longitude, pour trouver la ville la plus proche. À compléter si on ajoute une ville.
+  cityPositions: {
+    'Santo Domingo': [18.486, -69.931], 'Santiago': [19.451, -70.697], 'Puerto Plata': [19.793, -70.688],
+    'La Romana': [18.427, -68.973], 'San Pedro de Macorís': [18.454, -69.309], 'Higüey': [18.615, -68.708],
+    'La Vega': [19.222, -70.529], 'Barahona': [18.209, -71.100], 'Bonao': [18.937, -70.409],
+    'San Cristóbal': [18.417, -70.106], 'San Francisco de Macorís': [19.301, -70.253], 'Pedernales': [18.038, -71.744]
+  },
 
   /* Ces textes sont enregistrés avec les annonces. Après la mise en ligne, on peut en
      ajouter, mais en changer un détacherait les annonces déjà publiées. Leur traduction

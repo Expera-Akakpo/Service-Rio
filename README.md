@@ -51,7 +51,7 @@ La langue vient de `?lang=es` dans l'adresse, sinon du dernier choix, sinon du n
 
 ## Mettre en ligne
 
-1. **Hébergeur.** Publier le dossier tel quel. La connexion passe par `/api/auth`, que l'hébergeur relaie vers Neon : `vercel.json` s'en charge sur Vercel, `_redirects` sur Netlify. Ce relais est nécessaire pour Safari et l'iPhone, qui refusent le cookie d'un autre site. Un hébergeur sans relais (GitHub Pages) oblige à vider `authProxy` dans `js/config.js`, et la connexion peut alors échouer sur iPhone.
+1. **Hébergeur.** Le site est prévu pour Vercel, qui publie le dossier tel quel. La connexion passe par `/api/auth`, relayé vers Neon par la fonction `api/auth.mjs`. Ce relais est nécessaire pour Safari et l'iPhone, qui refusent le cookie d'un autre site. Sur un autre hébergeur, il faut une fonction équivalente ; sinon, vider `authProxy` dans `js/config.js`, et la connexion peut alors échouer sur iPhone.
 2. **Domaine autorisé.** Dans les réglages Auth du projet Neon, ajouter aux domaines autorisés l'adresse du site (`https://...`). Sans cela, toute connexion depuis cette adresse est refusée. Désactiver ensuite « localhost ».
 3. **E-mails.** Le code de mot de passe oublié part de l'expéditeur partagé de Neon, prévu pour les essais. Avant l'ouverture au public, renseigner un serveur SMTP dans Auth. On peut alors aussi exiger la confirmation de l'adresse à l'inscription.
 4. **PayPal.** Ajouter `PAYPAL_CLIENT_ID` et `PAYPAL_SECRET` comme variables secrètes de la fonction. Pour des essais, ajouter aussi `PAYPAL_ENV=sandbox`. Tant qu'elles manquent, la page Abonnement annonce que le paiement en ligne n'est pas ouvert. Ne jamais écrire le secret dans ce dépôt.
