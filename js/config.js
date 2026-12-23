@@ -1,10 +1,13 @@
 /* Réglages du site. C'est le seul fichier à modifier pour changer une coordonnée,
    une ville, une catégorie ou un tarif. */
 window.RIO_CONFIG = {
-  supabaseUrl: 'https://qoojqtavpuigfonunyws.supabase.co',
-  // Clé publique « anon » : elle est faite pour être visible dans le navigateur.
-  supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvb2pxdGF2cHVpZ2ZvbnVueXdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM3Njg3ODIsImV4cCI6MjA1OTM0NDc4Mn0.u4-fkhMzWyX1OE5RAFjH0usereP0Bu3687_uP4VUFE8',
-  paypalClientId: 'Ac7am298OHaohcLNb7KISgVG96Clh7x0Eof-I_r7lZzAtUrPbCoKUl-SF0Vhbu35jH60EdCh0wjqtHpa',
+  /* Neon. Ces adresses sont publiques : la protection vient des règles de neon/schema.sql. */
+  authUrl: 'https://ep-falling-bread-bmuf685q.neonauth.c-18.us-east-1.aws.neon.tech/neondb/auth',
+  dataUrl: 'https://ep-falling-bread-bmuf685q.apirest.c-18.us-east-1.aws.neon.tech/neondb/rest/v1',
+  functionUrl: 'https://br-orange-forest-bmtgssaf-api.compute.c-18.us-east-1.aws.neon.tech',
+  /* Chemin du site qui relaie les connexions vers authUrl (voir vercel.json et _redirects).
+     Sans relais, Safari refuse le cookie de session. Mettre '' si l'hébergeur n'en permet pas. */
+  authProxy: '/api/auth',
 
   contactEmail: 'Serviciorio@hotmail.com',
   // Laisser vide tant que le compte n'existe pas : le lien est alors masqué.
@@ -17,12 +20,13 @@ window.RIO_CONFIG = {
     'La Vega', 'Barahona', 'Bonao', 'San Cristóbal', 'San Francisco de Macorís', 'Pedernales'
   ],
 
-  /* Les valeurs des catégories sont celles déjà enregistrées dans la base.
-     Pour corriger un libellé sans perdre les annonces existantes, utiliser `labels`. */
+  /* Ces textes sont enregistrés avec les annonces. Après la mise en ligne, on peut en
+     ajouter, mais en changer un détacherait les annonces déjà publiées. Leur traduction
+     se trouve dans js/translations.js. */
   categories: [
     {
       value: 'Acheter et vendre', icon: 'tag',
-      children: ['Accessoires informatiques', 'Appareils électroménagers', 'Appareils photo et caméras', 'Articles pour bébés', 'Articles de sport et exercice', 'Audio', 'Commercial et industriel', 'Equipement électronique', 'Instruments de musique', 'Jeux vidéo et conseoles', 'Livres', 'Loisirs et artisanat', 'Maison-intérieur', 'Maison- Extérieur et jardin', 'Matériaux pour la rénovation', 'Meubles', 'Objets gratuits', 'Ordinanteur', 'Outils', 'Santé et besoins spéciaux', 'Téléphones', 'Télé et vidéo', 'Vélos', 'Vêtements', 'Autre']
+      children: ['Accessoires informatiques', 'Appareils électroménagers', 'Appareils photo et caméras', 'Articles pour bébés', 'Articles de sport et exercice', 'Audio', 'Commercial et industriel', 'Équipement électronique', 'Instruments de musique', 'Jeux vidéo et consoles', 'Livres', 'Loisirs et artisanat', 'Maison et décoration', 'Jardin et extérieur', 'Matériaux pour la rénovation', 'Meubles', 'Objets gratuits', 'Ordinateurs', 'Outils', 'Santé et besoins spéciaux', 'Téléphones', 'Télé et vidéo', 'Vélos', 'Vêtements', 'Autre']
     },
     {
       value: 'Autos et véhicules', icon: 'car',
@@ -34,19 +38,10 @@ window.RIO_CONFIG = {
     },
     {
       value: 'Emplois', icon: 'briefcase',
-      children: ['Administration et réception', 'Bars, restauration et tourisme', 'Chauffeurs et gardiens de sécurité', 'Comptabilité et gestion', 'Coiffure, esthétique et spa', "Construction et main-d'œuve", 'Garderie', 'Néttoyage et ménage', 'Programmation et informatique', 'Santé', 'Service à la clientèle', 'Temps partiel et étudiants', 'Travail général', 'Télé, médias et mode', 'Vente et vente au détail', 'Web et infographie', 'Autre']
+      children: ['Administration et réception', 'Bars, restauration et tourisme', 'Chauffeurs et gardiens de sécurité', 'Comptabilité et gestion', 'Coiffure, esthétique et spa', "Construction et main-d'œuvre", 'Garderie', 'Nettoyage et ménage', 'Programmation et informatique', 'Santé', 'Service à la clientèle', 'Temps partiel et étudiants', 'Travail général', 'Télé, médias et mode', 'Vente et vente au détail', 'Web et infographie', 'Autre']
     }
   ],
-  labels: {
-    'Equipement électronique': 'Équipement électronique',
-    'Jeux vidéo et conseoles': 'Jeux vidéo et consoles',
-    'Maison-intérieur': 'Maison, intérieur',
-    'Maison- Extérieur et jardin': 'Maison, extérieur et jardin',
-    'Ordinanteur': 'Ordinateurs',
-    "Construction et main-d'œuve": "Construction et main-d'œuvre",
-    'Néttoyage et ménage': 'Nettoyage et ménage'
-  },
-
+  // Affichage seulement : le prix réellement encaissé est fixé dans neon/functions/api.js.
   plans: {
     monthly: { name: 'Mensuel', price: '1.00', months: 1, per: '1 mois' },
     quarterly: { name: 'Trimestriel', price: '2.80', months: 3, per: '3 mois' },

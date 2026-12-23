@@ -8,13 +8,19 @@
   <meta property="og:title" content="Connexion | Service Rio">
   <meta property="og:description" content="Connectez-vous ou créez un compte.">
   <meta property="og:image" content="img/logo.jpg">
-  <link rel="icon" href="img/favicon_io/favicon.ico">
-  <link rel="apple-touch-icon" href="img/favicon_io/apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/favicon/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#034f56">
   <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="js/theme.js"></script>
+  <script src="js/boot.js"></script>
   <link rel="stylesheet" href="css/app.css">
-  <script defer src="vendor/supabase.js"></script>
+  <script defer src="vendor/postgrest.js"></script>
   <script defer src="js/config.js"></script>
+  <script defer src="js/translations.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/neon.js"></script>
   <script defer src="js/icons.js"></script>
   <script defer src="js/core.js"></script>
   <script defer src="js/products.js"></script>
@@ -42,19 +48,21 @@
           </div>
           <div class="field"><label for="phone">Téléphone / WhatsApp</label><input id="phone" name="phone" type="tel" required autocomplete="tel"><span class="hint">Avec l'indicatif, par exemple +1 809 123 4567.</span></div>
           <div class="field"><label for="s-email">E-mail</label><input id="s-email" name="email" type="email" required autocomplete="email"></div>
-          <div class="field"><label for="s-pw">Mot de passe</label><div class="with-btn"><input id="s-pw" name="password" type="password" required minlength="6" autocomplete="new-password"><button type="button" class="icon-btn" data-toggle-password aria-label="Afficher le mot de passe"></button></div></div>
+          <div class="field"><label for="s-pw">Mot de passe</label><div class="with-btn"><input id="s-pw" name="password" type="password" required minlength="8" autocomplete="new-password"><button type="button" class="icon-btn" data-toggle-password aria-label="Afficher le mot de passe"></button></div></div>
           <button type="submit" class="btn btn-primary btn-block">Créer mon compte</button>
           <p class="muted">Vous représentez une société ? <a class="link" href="register-business.html">Ouvrir un compte entreprise</a></p>
         </form>
         <form class="stack" id="forgot-form" novalidate hidden>
-          <p class="muted">Indiquez votre adresse : nous vous enverrons un lien pour choisir un nouveau mot de passe.</p>
+          <p class="muted">Indiquez votre adresse : nous vous enverrons un code pour choisir un nouveau mot de passe.</p>
           <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
-          <button type="submit" class="btn btn-primary btn-block">Envoyer le lien</button>
+          <button type="submit" class="btn btn-primary btn-block">Recevoir le code</button>
           <button type="button" class="btn btn-ghost" data-show="login">Retour à la connexion</button>
         </form>
         <form class="stack" id="reset-form" novalidate hidden>
-          <div class="field"><label for="r-pw">Nouveau mot de passe</label><div class="with-btn"><input id="r-pw" name="password" type="password" required minlength="6" autocomplete="new-password"><button type="button" class="icon-btn" data-toggle-password aria-label="Afficher le mot de passe"></button></div></div>
+          <div class="field"><label for="r-code">Code reçu par e-mail</label><input id="r-code" name="code" type="text" required inputmode="numeric" autocomplete="one-time-code" maxlength="12"></div>
+          <div class="field"><label for="r-pw">Nouveau mot de passe</label><div class="with-btn"><input id="r-pw" name="password" type="password" required minlength="8" autocomplete="new-password"><button type="button" class="icon-btn" data-toggle-password aria-label="Afficher le mot de passe"></button></div></div>
           <button type="submit" class="btn btn-primary btn-block">Enregistrer</button>
+          <button type="button" class="btn btn-ghost" data-show="forgot">Recevoir un autre code</button>
         </form>
       </div>
       <aside class="auth-side">

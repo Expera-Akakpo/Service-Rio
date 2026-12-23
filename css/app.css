@@ -1,24 +1,28 @@
 /* Service Rio : système de design.
-   Couleurs tirées du logo : orange brique pour l'action, pétrole pour la structure. */
+   Couleurs tirées du logo : orange brique pour l'action, pétrole pour la structure,
+   crème pour le fond. */
 @font-face { font-family: 'Hanken Grotesk'; src: url('../fonts/hanken-grotesk.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --bg: #f4f6f6; --surface: #fff; --sunken: #eaeeee; --ink: #14272b; --muted: #56686c; --line: #dde4e4;
-  --brand: #d23710; --brand-hover: #ad2b09; --brand-tint: #fdece6; --brand-ink: #b83009;
-  --teal: #034f56; --teal-deep: #023b41; --teal-tint: #e1efef; --teal-ink: #034f56;
-  --ok: #0f7a3f; --ok-tint: #e2f3e9; --warn-tint: #fff3d9; --warn-ink: #7a5200; --danger: #b3261e;
-  --shadow: 0 8px 28px rgba(3, 40, 44, .14);
+  --bg: #f8f2e9; --surface: #fffefb; --sunken: #f1e7d9; --ink: #14272b; --muted: #5a6664; --line: #e6dbca;
+  --brand: #d23710; --brand-hover: #ad2b09; --brand-tint: #fce7dd; --brand-ink: #b83009;
+  --teal: #034f56; --teal-deep: #023b41; --teal-tint: #dfecea; --teal-ink: #034f56;
+  --ok: #0f7a3f; --ok-tint: #e2f3e9; --warn-tint: #ffeccb; --warn-ink: #7a5200; --danger: #b3261e;
+  --shadow: 0 8px 28px rgba(66, 44, 18, .15);
   --r: 10px; --r-sm: 6px;
+  --hero: #c9330e; --hero-mark: #da5128;
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: #0d1719; --surface: #152225; --sunken: #1d2d30; --ink: #e9efef; --muted: #9db0b3; --line: #2a3c40;
-  --brand-tint: #3a1c12; --brand-ink: #ff8a62;
-  --teal: #06434a; --teal-deep: #042c31; --teal-tint: #12363b; --teal-ink: #8fd0d3;
-  --ok: #17884a; --ok-tint: #123323; --warn-tint: #3a2d10; --warn-ink: #f3cd7c; --danger: #c9372d;
+  --bg: #06191c; --surface: #0c272b; --sunken: #143439; --ink: #f4eadd; --muted: #a9bbb9; --line: #22464b;
+  --brand-tint: #45200f; --brand-ink: #ff8f68;
+  --teal: #04474d; --teal-deep: #03363b; --teal-tint: #123f44; --teal-ink: #8fd0d3;
+  --ok: #17884a; --ok-tint: #123a27; --warn-tint: #3f3110; --warn-ink: #f3cd7c; --danger: #c9372d;
   --shadow: 0 8px 28px rgba(0, 0, 0, .5);
+  --hero: #a62b0c; --hero-mark: #b84320;
   color-scheme: dark;
 }
+html.translating body { visibility: hidden; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -37,6 +41,7 @@ button { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid #2a93a0; outline-offset: 2px; }
 .wrap { width: min(1280px, 100% - 32px); margin-inline: auto; }
+input[type='file']:not(.sr) { width: 100%; min-width: 0; }
 .narrow { width: min(760px, 100% - 32px); margin-inline: auto; }
 .muted { color: var(--muted); }
 .link { color: var(--teal-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
@@ -45,7 +50,7 @@ button { cursor: pointer; }
 .skip { position: absolute; left: -999px; z-index: 99; background: var(--surface); padding: 10px 16px; }
 .skip:focus { left: 8px; top: 8px; }
 .icon { width: 20px; height: 20px; flex: none; }
-.stack { display: grid; gap: 16px; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .row-end { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 
 /* Boutons */
@@ -77,6 +82,10 @@ button { cursor: pointer; }
 .topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 34px; }
 .topbar nav { display: flex; align-items: center; gap: 20px; }
 .topbar a:hover { text-decoration: underline; }
+.lang-pick { display: flex; align-items: center; gap: 4px; }
+.lang-pick .icon { width: 15px; height: 15px; }
+.lang-pick select { border: 0; background: transparent; color: #fff; padding: 5px 2px; cursor: pointer; }
+.lang-pick option { background: var(--teal); }
 .theme-switch { display: flex; gap: 2px; }
 .theme-switch button { border: 0; background: none; color: #fff; padding: 5px; border-radius: 4px; opacity: .75; display: grid; }
 .theme-switch button[aria-pressed='true'] { background: rgba(255, 255, 255, .2); opacity: 1; }
@@ -187,14 +196,15 @@ button { cursor: pointer; }
 .home-cats a .icon:last-child { margin-left: auto; width: 16px; color: var(--muted); }
 .home-cats a .icon:first-child { color: var(--teal-ink); }
 .home-cats .sub { font-weight: 400; font-size: .925rem; color: var(--muted); padding-block: 5px; }
-.hero { position: relative; border-radius: var(--r); overflow: hidden; background: #023b41 url('../img/hero.jpg') 60% 30% / cover; color: #fff; display: flex; align-items: flex-end; min-height: 372px; }
-.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(78deg, rgba(2, 48, 53, .96) 12%, rgba(2, 59, 65, .8) 48%, rgba(2, 59, 65, .1)); }
+.hero { position: relative; border-radius: var(--r); overflow: hidden; background: var(--hero); color: #fff; display: flex; align-items: flex-end; min-height: 372px; }
+/* Le « Rio » du logo, en grand et en partie hors cadre. */
+.hero::before { content: ''; position: absolute; width: 720px; aspect-ratio: 1000 / 538; right: -110px; top: -58px; background: var(--hero-mark); -webkit-mask: url('../img/logo-rio-mask.png') center / contain no-repeat; mask: url('../img/logo-rio-mask.png') center / contain no-repeat; }
 .hero-text { position: relative; padding: 32px; max-width: 520px; display: grid; gap: 14px; }
 .hero h1 { font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.6rem); line-height: 1.1; }
-.hero p { font-size: 1.06rem; color: #dcebeb; }
+.hero p { font-size: 1.06rem; }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
-.btn-onphoto { border-color: rgba(255, 255, 255, .6); color: #fff; }
-.btn-onphoto:hover { background: rgba(255, 255, 255, .14); }
+.btn-onhero { border-color: rgba(255, 255, 255, .6); color: #fff; }
+.btn-onhero:hover { background: rgba(255, 255, 255, .14); }
 .home-side { display: grid; gap: 16px; grid-template-rows: auto 1fr; }
 .home-side .panel { padding: 18px; }
 .home-side .stack { gap: 10px; }
@@ -317,7 +327,8 @@ button { cursor: pointer; }
 .media-add:hover, .media-add:focus-within { border-color: var(--teal-ink); color: var(--teal-ink); }
 .auth { display: grid; grid-template-columns: 1fr 1fr; padding: 0; overflow: hidden; width: min(980px, 100% - 32px); margin-inline: auto; }
 .auth-form { padding: 34px; }
-.auth-side { background: linear-gradient(rgba(2, 59, 65, .72), rgba(2, 48, 53, .95)), url('../img/entreprise.jpg') 45% center / cover; color: #fff; padding: 34px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
+.auth-side { position: relative; overflow: hidden; background: var(--teal); color: #fff; padding: 34px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
+.auth-side::before { content: ''; position: absolute; width: 300px; aspect-ratio: 240 / 226; right: -40px; top: -20px; background: rgba(244, 234, 221, .16); -webkit-mask: url('../img/logo-mark.png') center / contain no-repeat; mask: url('../img/logo-mark.png') center / contain no-repeat; }
 .auth-side li { display: flex; gap: 10px; margin-top: 10px; }
 .auth .tabs { margin-top: -10px; }
 
@@ -409,7 +420,7 @@ button { cursor: pointer; }
 #site-footer h3 { color: #fff; margin-bottom: 12px; }
 #site-footer li a { display: inline-block; padding: 4px 0; font-size: .95rem; overflow-wrap: anywhere; }
 #site-footer li a:hover { color: #fff; text-decoration: underline; }
-.foot-brand { display: grid; gap: 16px; align-content: start; max-width: 420px; }
+.foot-brand { min-width: 0; display: grid; gap: 16px; align-content: start; max-width: 420px; }
 .foot-brand label { font-weight: 600; color: #fff; }
 .inline-form { display: flex; gap: 8px; margin-top: 6px; }
 .inline-form input { flex: 1; min-width: 0; min-height: 44px; border: 1px solid #5f8a8e; border-radius: var(--r-sm); background: #022e33; color: #fff; padding: 0 12px; }
@@ -431,7 +442,8 @@ button { cursor: pointer; }
   main { padding-block: 16px 40px; }
   #site-header { min-height: 158px; }
   .topbar span, .topbar nav > a:nth-child(3) { display: none; }
-  .topbar .wrap, .topbar nav { justify-content: space-between; width: 100%; }
+  .topbar nav { width: 100%; }
+  .lang-pick { margin-left: auto; }
   .topbar .wrap { width: min(1280px, 100% - 32px); }
   .masthead .wrap { flex-wrap: wrap; gap: 10px 16px; padding-block: 10px; }
   .logo img { height: 34px; } .logo-mark { width: 34px; height: 32px; }
@@ -489,5 +501,16 @@ button { cursor: pointer; }
   .foot-grid { grid-template-columns: 1fr 1fr; gap: 28px; } .foot-brand, .foot-grid > nav:last-child { grid-column: 1 / -1; }
   #toasts { bottom: 80px; }
   .panel { padding: 16px; } .manage, .chat, .auth { padding: 0; }
+}
+@media (min-width: 560px) and (max-width: 820px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  .topbar .wrap { width: 100%; padding-inline: 16px; }
+  .topbar nav { gap: 10px; }
+  .wrap, .narrow { width: calc(100% - 24px); }
+  .city-pick { flex: 0 1 auto; min-width: 0; } .city-pick select { min-width: 0; width: 100%; }
+  .field, .stack > * { min-width: 0; }
+  .inline-form { flex-wrap: wrap; } .inline-form > * { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; scroll-behavior: auto !important; } }

@@ -1,23 +1,23 @@
 /* Cartes d'annonces, favoris et prise de contact avec le vendeur. */
 Object.assign(Rio, (function () {
-  const { db, html, put, $, $$, icon, label } = Rio;
-  const COLUMNS = 'id, name, type, sub_type, price, description, cities, media, media_types, created_at, contact_whatsapp, contact_email, user_id';
+  const { db, html, put, $, $$, icon, t } = Rio;
+  const COLUMNS = 'id, name, type, sub_type, price, description, cities, media, media_types, created_at, contact_whatsapp, contact_email, user_id, likes_count';
   const known = new Map();
 
-  const query = (options) => db.from('products').select(COLUMNS, options).eq('is_deleted', 'non');
+  const query = (options) => db.from('products').select(COLUMNS, options).eq('is_deleted', false);
 
   // Complète les annonces avec leur vendeur et leurs favoris.
   const enrich = async (products) => {
     if (!products.length) return products;
     const user = await Rio.getUser();
-    const [sellers, likes] = await Promise.all([
+    const [sellers, mine] = await Promise.all([
       Rio.getSellers(products.map((p) => p.user_id)),
-      db.from('likes').select('product_id, user_id').in('product_id', products.map((p) => p.id))
+      user ? db.from('likes').select('product_id').in('product_id', products.map((p) => p.id)) : { data: [] }
     ]);
+    const liked = new Set((mine.data || []).map((l) => l.product_id));
     return products.map((p) => {
-      const own = (likes.data || []).filter((l) => l.product_id === p.id);
-      const full = { ...p, media: p.media || [], media_types: p.media_types || [], cities: p.cities || [], seller: sellers[p.user_id], likes: own.length, liked: !!user && own.some((l) => l.user_id === user.id) };
-      known.set(String(p.id), full);
+      const full = { ...p, seller: sellers[p.user_id], likes: p.likes_count, liked: liked.has(p.id) };
+      known.set(p.id, full);
       return full;
     });
   };
@@ -34,7 +34,7 @@ Object.assign(Rio, (function () {
       ? html`<video src="${url}#t=0.1" muted playsinline preload="metadata"></video>`
       : html`<img src="${url}" alt="${attrs}" loading="lazy">`;
   };
-  const cityText = (p) => p.cities.length > 1 ? `${p.cities[0]} + ${p.cities.length - 1}` : p.cities[0] || 'Ville non précisée';
+  const cityText = (p) => p.cities.length > 1 ? `${p.cities[0]} + ${p.cities.length - 1}` : p.cities[0];
   const likeButton = (p) => html`<button type="button" class="like" data-like="${p.id}" aria-pressed="${p.liked ? 'true' : 'false'}" aria-label="Ajouter aux favoris">${icon('heart')}<span>${p.likes || ''}</span></button>`;
 
   const card = (p) => html`<article class="pcard">
@@ -60,8 +60,8 @@ Object.assign(Rio, (function () {
     if (!p || p.busy) return;
     p.busy = true;
     const { error } = p.liked
-      ? await db.from('likes').delete().match({ user_id: user.id, product_id: p.id })
-      : await db.from('likes').insert({ user_id: user.id, product_id: p.id });
+      ? await db.from('likes').delete().eq('product_id', p.id)
+      : await db.from('likes').insert({ product_id: p.id });
     p.busy = false;
     if (error) { Rio.toast("Le favori n'a pas pu être enregistré.", 'error'); return; }
     p.liked = !p.liked;
@@ -74,11 +74,11 @@ Object.assign(Rio, (function () {
   /* ---------- Contact ---------- */
   const contactLinks = (p) => {
     const url = new URL(Rio.productUrl(p.id), location.href).href;
-    const text = encodeURIComponent(`Bonjour, je suis intéressé(e) par votre annonce « ${p.name} » sur Service Rio.\n${url}`);
+    const text = encodeURIComponent(`${t('Bonjour, votre annonce « {name} » sur Service Rio m\'intéresse.', { name: p.name })}\n${url}`);
     const phone = Rio.whatsappNumber(p.contact_whatsapp);
     return {
       whatsapp: phone && `https://wa.me/${phone}?text=${text}`,
-      email: p.contact_email && `mailto:${encodeURIComponent(p.contact_email).replace('%40', '@')}?subject=${encodeURIComponent(`Votre annonce : ${p.name}`)}&body=${text}`
+      email: p.contact_email && `mailto:${encodeURIComponent(p.contact_email).replace('%40', '@')}?subject=${encodeURIComponent(t('Votre annonce : {name}', { name: p.name }))}&body=${text}`
     };
   };
   const contactButtons = (p) => {
@@ -88,7 +88,7 @@ Object.assign(Rio, (function () {
       ${email ? html`<a class="btn btn-outline btn-block" href="${email}">${icon('mail')}E-mail</a>` : ''}`;
   };
   const openContact = (p) => {
-    const dlg = Rio.openDialog(html`<h2>Contacter ${p.seller.name}</h2>
+    const dlg = Rio.openDialog(html`<h2>${t('Contacter {name}', { name: p.seller.name })}</h2>
       <p class="muted">${p.name}, ${Rio.formatPrice(p)}</p>
       <div class="contact-choices">${contactButtons(p)}</div>
       <p class="muted" style="font-size:.9rem;margin-top:14px">Le paiement et la remise se règlent entre vous et le vendeur.</p>`);
@@ -98,18 +98,18 @@ Object.assign(Rio, (function () {
     const user = await Rio.getUser();
     if (!user) { location.href = Rio.loginUrl(); return; }
     if (user.id === p.user_id) { Rio.toast("C'est votre propre annonce.", 'error'); return; }
-    const dlg = Rio.openDialog(html`<h2>Message à ${p.seller.name}</h2>
+    const dlg = Rio.openDialog(html`<h2>${t('Message à {name}', { name: p.seller.name })}</h2>
       <form class="stack" style="margin-top:14px" novalidate>
-        <div class="field"><label for="chat-text">À propos de « ${p.name} »</label>
+        <div class="field"><label for="chat-text">${t('À propos de « {name} »', { name: p.name })}</label>
         <textarea id="chat-text" required maxlength="2000">Bonjour, votre annonce est-elle toujours disponible ?</textarea></div>
         <div class="notice" hidden></div>
         <div class="row-end"><button class="btn btn-primary">${icon('send')}Envoyer</button></div></form>`);
     $('form', dlg).addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!Rio.validate(e.target)) return;
-      const { error } = await Rio.busy($('.btn-primary', dlg), 'Envoi', () => db.from('messages').insert({ sender_id: user.id, receiver_id: p.user_id, product_id: p.id, content: $('#chat-text').value.trim() }));
+      const { error } = await Rio.busy($('.btn-primary', dlg), 'Envoi', () => db.from('messages').insert({ receiver_id: p.user_id, product_id: p.id, content: $('#chat-text').value.trim() }));
       if (error) { Rio.setNotice($('.notice', dlg), "Le message n'est pas parti. Réessayez."); return; }
-      put(e.target, html`<div class="notice notice-ok">${icon('check')}<span>Message envoyé à ${p.seller.name}.</span></div>
+      put(e.target, html`<div class="notice notice-ok">${icon('check')}<span>${t('Message envoyé à {name}.', { name: p.seller.name })}</span></div>
         <a class="btn btn-teal btn-block" href="messages.html?to=${p.user_id}">Voir la conversation</a>`);
     });
   };
@@ -120,5 +120,5 @@ Object.assign(Rio, (function () {
     if (chat) openChat(known.get(chat.dataset.chat));
   });
 
-  return { query, load, media, card, cards, skeletons, likeButton, contactButtons, cityText, label };
+  return { query, load, media, card, cards, skeletons, likeButton, contactButtons, cityText };
 })());

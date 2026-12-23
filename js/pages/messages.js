@@ -1,5 +1,5 @@
 (async function () {
-  const { db, html, put, $, icon } = Rio;
+  const { db, html, put, $, icon, t, locale } = Rio;
   const user = await Rio.requireUser();
   const me = user.id;
   const chat = $('#chat'), listEl = $('#conversations'), pane = $('#pane');
@@ -9,8 +9,8 @@
 
   const other = (m) => (m.sender_id === me ? m.receiver_id : m.sender_id);
   const thread = (id) => [...messages.values()].filter((m) => other(m) === id).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
-  const hour = (d) => new Date(d).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-  const shortDate = (d) => new Date(d).toDateString() === new Date().toDateString() ? hour(d) : new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  const hour = (d) => new Date(d).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+  const shortDate = (d) => new Date(d).toDateString() === new Date().toDateString() ? hour(d) : new Date(d).toLocaleDateString(locale, { day: 'numeric', month: 'short' });
 
   const learn = async (rows) => {
     rows.forEach((m) => messages.set(m.id, m));
@@ -29,7 +29,7 @@
     put(listEl, ids.map((id) => {
       const all = thread(id), last = all[all.length - 1], unread = all.filter((m) => m.receiver_id === me && !m.is_read).length;
       return html`<button type="button" class="conv" data-open="${id}" ${id === openId ? html`aria-current="true"` : ''}>${Rio.avatar(people[id])}<div>
-        <span class="top"><strong class="clip">${people[id].name}</strong><time>${shortDate(last.created_at)}</time></span><p class="preview clip">${last.sender_id === me ? 'Vous : ' : ''}${last.content}</p></div>${unread ? html`<b class="count">${unread}</b>` : ''}</button>`;
+        <span class="top"><strong class="clip">${people[id].name}</strong><time>${shortDate(last.created_at)}</time></span><p class="preview clip">${last.sender_id === me ? `${t('Vous :')} ` : ''}${last.content}</p></div>${unread ? html`<b class="count">${unread}</b>` : ''}</button>`;
     }));
   };
 
@@ -37,7 +37,7 @@
     const log = $('#log');
     let day = '', topic = null;
     put(log, thread(openId).map((m) => {
-      const d = new Date(m.created_at).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+      const d = new Date(m.created_at).toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
       const newDay = d !== day, newTopic = m.product_id !== topic;
       day = d; topic = m.product_id;
       return html`${newDay ? html`<span class="day">${d}</span>` : ''}
@@ -75,7 +75,7 @@
       if (!content || btn.disabled) return;
       const last = thread(id).filter((m) => m.product_id).pop();
       btn.disabled = true;
-      const { data, error } = await db.from('messages').insert({ sender_id: me, receiver_id: id, product_id: last?.product_id ?? null, content }).select().single();
+      const { data, error } = await db.from('messages').insert({ receiver_id: id, product_id: last?.product_id ?? null, content }).select().single();
       btn.disabled = false;
       // Le texte reste dans le champ si l'envoi échoue.
       if (error) { console.error(error); Rio.toast("Le message n'est pas parti. Réessayez.", 'error'); return; }
@@ -97,10 +97,22 @@
   const to = new URLSearchParams(location.search).get('to');
   if (to && people[to]) open(to);
 
-  db.channel(`messages-${me}`).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `receiver_id=eq.${me}` }, async ({ new: m }) => {
-    await learn([m]);
-    if (other(m) === openId) { drawLog(); await markRead(); }
+  /* Nouveaux messages : on interroge la base régulièrement, seulement quand la page est visible. */
+  const refresh = async () => {
+    const newest = [...messages.values()].reduce((max, m) => (m.created_at > max ? m.created_at : max), '1970-01-01');
+    const { data: rows } = await db.from('messages').select('id, content, created_at, is_read, product_id, sender_id, receiver_id')
+      .eq('receiver_id', me).gt('created_at', newest).order('created_at').limit(200);
+    const fresh = (rows || []).filter((m) => !messages.has(m.id));
+    if (!fresh.length) return;
+    await learn(fresh);
+    if (fresh.some((m) => other(m) === openId)) { drawLog(); await markRead(); }
     drawList();
     Rio.refreshUnread();
-  }).subscribe();
+  };
+  const poll = async () => {
+    if (!document.hidden) await refresh().catch((e) => console.error(e));
+    setTimeout(poll, openId ? 4000 : 12000);
+  };
+  setTimeout(poll, 4000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh().catch((e) => console.error(e)); });
 })();

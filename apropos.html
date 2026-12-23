@@ -8,13 +8,19 @@
   <meta property="og:title" content="À propos | Service Rio">
   <meta property="og:description" content="Qui nous sommes et comment nous contacter.">
   <meta property="og:image" content="img/logo.jpg">
-  <link rel="icon" href="img/favicon_io/favicon.ico">
-  <link rel="apple-touch-icon" href="img/favicon_io/apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/favicon/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#034f56">
   <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="js/theme.js"></script>
+  <script src="js/boot.js"></script>
   <link rel="stylesheet" href="css/app.css">
-  <script defer src="vendor/supabase.js"></script>
+  <script defer src="vendor/postgrest.js"></script>
   <script defer src="js/config.js"></script>
+  <script defer src="js/translations.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/neon.js"></script>
   <script defer src="js/icons.js"></script>
   <script defer src="js/core.js"></script>
   <script defer src="js/products.js"></script>
@@ -30,7 +36,7 @@
         <section class="panel stack"><h2 style="margin:0">Mettre en relation, simplement</h2>
           <p>Service Rio rassemble des annonces de particuliers et d'entreprises : objets, véhicules, immobilier, emplois et services.</p>
           <p>Le site aide à trouver la bonne personne et à lui parler. La vente se fait ensuite entre vous, sans commission ni intermédiaire.</p>
-          <img src="img/entreprise.jpg" width="1400" height="933" alt="Deux collègues devant un écran" style="border-radius:6px;height:auto" loading="lazy">
+          <p>Les pages existent en français, en anglais et en espagnol. Les annonces restent dans la langue de leur auteur.</p>
           <div><a class="btn btn-outline" href="aide.html">Comment ça marche</a></div></section>
         <form class="panel stack" id="contact-form" novalidate><h2 id="contact" style="margin:0">Nous contacter</h2>
           <div class="field"><label for="full_name">Nom et prénom</label><input id="full_name" name="full_name" type="text" required autocomplete="name"></div>

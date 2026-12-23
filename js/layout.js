@@ -1,11 +1,12 @@
 /* En-tête, pied de page et navigation mobile, identiques sur toutes les pages. */
 (function () {
-  const { cfg, db, html, put, $, $$, icon, label, catalogUrl, getUser, getAccount, avatar } = Rio;
+  const { cfg, db, html, put, $, $$, icon, t, catalogUrl, getUser, getAccount, avatar } = Rio;
   const page = document.body.dataset.page;
   const params = new URLSearchParams(location.search);
   const cats = cfg.categories;
   const current = (p) => p === page;
 
+  const languages = [['fr', 'Français'], ['en', 'English'], ['es', 'Español']];
   const themeChoices = [['light', 'sun', 'Clair'], ['dark', 'moon', 'Sombre'], ['auto', 'auto', 'Automatique']];
 
   put($('#site-header'), html`
@@ -14,8 +15,10 @@
       <span>Vous traitez directement avec le vendeur : WhatsApp, e-mail ou chat.</span>
       <nav aria-label="Liens utiles">
         <a href="aide.html">Aide</a><a href="apropos.html">À propos</a><a href="register-business.html">Compte entreprise</a>
+        <label class="lang-pick">${icon('globe')}<span class="sr">Langue</span>
+          <select id="lang-pick">${languages.map(([v, name]) => html`<option value="${v}">${name}</option>`)}</select></label>
         <div class="theme-switch" role="group" aria-label="Thème">
-          ${themeChoices.map(([v, i, t]) => html`<button type="button" data-theme-choice="${v}" title="${t}" aria-label="Thème : ${t}">${icon(i)}</button>`)}
+          ${themeChoices.map(([v, i, name]) => html`<button type="button" data-theme-choice="${v}" title="${t(name)}" aria-label="${t('Thème')} : ${t(name)}">${icon(i)}</button>`)}
         </div>
       </nav>
     </div></div>
@@ -23,7 +26,7 @@
       <a class="logo" href="index.html" aria-label="Service Rio, accueil"><span class="logo-mark"></span><img src="img/logo-rio.png" width="360" height="194" alt=""></a>
       <form class="search" action="products.html" role="search">
         <label class="sr" for="search-cat">Catégorie</label>
-        <select id="search-cat" name="type"><option value="">Toutes catégories</option>${cats.map((c) => html`<option value="${c.value}">${c.value}</option>`)}</select>
+        <select id="search-cat" name="type"><option value="">Toutes catégories</option>${cats.map((c) => html`<option value="${c.value}">${t(c.value)}</option>`)}</select>
         <label class="sr" for="search-q">Rechercher</label>
         <input id="search-q" name="q" type="search" placeholder="Que cherchez-vous ?" autocomplete="off">
         <button type="submit" aria-label="Rechercher">${icon('search')}<span>Rechercher</span></button>
@@ -39,13 +42,13 @@
       <div class="mega">
         <button type="button" class="mega-btn" aria-expanded="false" aria-controls="mega-panel">${icon('menu')}Catégories</button>
         <div class="mega-panel" id="mega-panel" hidden>
-          ${cats.map((c) => html`<section><h3><a href="${catalogUrl({ type: c.value })}">${icon(c.icon)}${c.value}</a></h3>
-            <ul>${c.children.map((s) => html`<li><a href="${catalogUrl({ type: c.value, sub: s })}">${label(s)}</a></li>`)}</ul></section>`)}
+          ${cats.map((c) => html`<section><h3><a href="${catalogUrl({ type: c.value })}">${icon(c.icon)}${t(c.value)}</a></h3>
+            <ul>${c.children.map((s) => html`<li><a href="${catalogUrl({ type: c.value, sub: s })}">${t(s)}</a></li>`)}</ul></section>`)}
         </div>
       </div>
       <nav class="catlinks" aria-label="Rubriques">
         <a href="products.html">Toutes les annonces</a>
-        ${cats.map((c) => html`<a href="${catalogUrl({ type: c.value })}">${c.value}</a>`)}
+        ${cats.map((c) => html`<a href="${catalogUrl({ type: c.value })}">${t(c.value)}</a>`)}
         <a href="entreprises.html">Entreprises</a>
       </nav>
       <label class="city-pick">${icon('pin')}<span class="sr">Ville</span>
@@ -66,7 +69,7 @@
         </form>
       </div>
       <nav aria-label="Acheter"><h3>Acheter</h3><ul>
-        <li><a href="products.html">Toutes les annonces</a></li>${cats.map((c) => html`<li><a href="${catalogUrl({ type: c.value })}">${c.value}</a></li>`)}<li><a href="entreprises.html">Entreprises</a></li></ul></nav>
+        <li><a href="products.html">Toutes les annonces</a></li>${cats.map((c) => html`<li><a href="${catalogUrl({ type: c.value })}">${t(c.value)}</a></li>`)}<li><a href="entreprises.html">Entreprises</a></li></ul></nav>
       <nav aria-label="Vendre"><h3>Vendre</h3><ul>
         <li><a href="form.html">Publier une annonce</a></li><li><a href="register-business.html">Ouvrir un compte entreprise</a></li><li><a href="abonnement.html">Abonnement entreprise</a></li><li><a href="profile.html">Mon espace</a></li></ul></nav>
       <nav aria-label="Service Rio"><h3>Service Rio</h3><ul>
@@ -77,7 +80,7 @@
 
   document.body.insertAdjacentHTML('beforeend', html`<nav class="tabbar" aria-label="Navigation mobile">
     ${[['index.html', 'home', 'Accueil', 'home'], ['products.html', 'grid', 'Annonces', 'catalog'], ['form.html', 'plus', 'Publier', 'publish'], ['messages.html', 'chat', 'Messages', 'messages'], ['profile.html', 'user', 'Compte', 'account']]
-      .map(([href, i, t, p]) => html`<a href="${href}" class="${p === 'publish' ? 'tab-publish' : ''}" ${current(p) ? html`aria-current="page"` : ''}><span class="head-icon">${icon(i)}${p === 'messages' ? html`<b class="count" data-unread hidden></b>` : ''}</span><span>${t}</span></a>`)}
+      .map(([href, i, text, p]) => html`<a href="${href}" class="${p === 'publish' ? 'tab-publish' : ''}" ${current(p) ? html`aria-current="page"` : ''}><span class="head-icon">${icon(i)}${p === 'messages' ? html`<b class="count" data-unread hidden></b>` : ''}</span><span>${t(text)}</span></a>`)}
   </nav>`.toString());
 
   /* Recherche et ville */
@@ -109,6 +112,11 @@
   $$('[data-theme-choice]').forEach((b) => { b.onclick = () => { RioTheme.set(b.dataset.themeChoice); markTheme(); }; });
   markTheme();
 
+  /* Langue */
+  const langPick = $('#lang-pick');
+  langPick.value = RioLang.current;
+  langPick.onchange = () => RioLang.set(langPick.value);
+
   /* Compte connecté et messages non lus */
   const refreshUnread = async () => {
     const user = await getUser();
@@ -122,7 +130,7 @@
     const account = await getAccount().catch(() => null);
     const user = await getUser();
     if (!user) return;
-    const name = account?.name || 'Mon compte';
+    const name = account?.name || t('Mon compte');
     put($('#account'), html`<details class="menu"><summary class="head-link">${avatar(account || { name }, 'avatar-xs')}<span class="clip">${name.split(' ')[0]}</span></summary>
       <div class="menu-panel"><p class="menu-title">${name}<small>${user.email}</small></p>
         <a href="profile.html">${icon('grid')}Mes annonces</a><a href="messages.html">${icon('chat')}Messages</a><a href="favoris.html">${icon('heart')}Favoris</a>
@@ -137,10 +145,11 @@
   news.addEventListener('submit', async (e) => {
     e.preventDefault();
     const input = $('#newsletter-email'), note = $('.form-note', news);
-    if (!input.value.trim() || !input.checkValidity()) { note.textContent = 'Saisissez une adresse du type nom@exemple.com.'; return; }
+    if (!input.value.trim() || !input.checkValidity()) { note.textContent = t('Saisissez une adresse du type nom@exemple.com.'); return; }
     const { error } = await Rio.busy($('button', news), 'Envoi', () => db.from('newsletter_subscriptions').insert({ email: input.value.trim().toLowerCase() }));
-    if (error && error.code !== '23505') { note.textContent = "L'inscription n'a pas abouti. Réessayez dans un instant."; return; }
-    note.textContent = error ? 'Cette adresse est déjà inscrite.' : 'Inscription enregistrée. Merci !';
+    // Une adresse déjà inscrite reçoit la même réponse : on ne révèle pas qui est abonné.
+    if (error && error.code !== '23505') { note.textContent = t("L'inscription n'a pas abouti. Réessayez dans un instant."); return; }
+    note.textContent = t('Inscription enregistrée. Merci !');
     news.reset();
   });
 })();

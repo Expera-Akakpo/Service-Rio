@@ -6,13 +6,19 @@
   <title>Modifier mon profil | Service Rio</title>
   <meta name="description" content="Vos informations.">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="img/favicon_io/favicon.ico">
-  <link rel="apple-touch-icon" href="img/favicon_io/apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/favicon/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#034f56">
   <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="js/theme.js"></script>
+  <script src="js/boot.js"></script>
   <link rel="stylesheet" href="css/app.css">
-  <script defer src="vendor/supabase.js"></script>
+  <script defer src="vendor/postgrest.js"></script>
   <script defer src="js/config.js"></script>
+  <script defer src="js/translations.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/neon.js"></script>
   <script defer src="js/icons.js"></script>
   <script defer src="js/core.js"></script>
   <script defer src="js/products.js"></script>
@@ -31,15 +37,15 @@
           <form class="panel stack" id="profile-form" novalidate hidden>
             <h2>Informations publiques et contact</h2>
             <div class="seller-line"><span id="photo"></span><div><label class="btn btn-outline btn-sm" for="photo-input"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5h6" /><path d="M19 2v6" /><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /><circle cx="9" cy="9" r="2" /></svg>Changer la photo</label><input class="sr" id="photo-input" type="file" accept="image/*"></div></div>
-            <div class="form-grid" data-for="profiles">
+            <div class="form-grid" data-for="person">
               <div class="field"><label for="first_name">Prénom</label><input id="first_name" name="first_name" type="text" required autocomplete="given-name"></div>
               <div class="field"><label for="last_name">Nom</label><input id="last_name" name="last_name" type="text" required autocomplete="family-name"></div>
               <div class="field"><label for="phone">Téléphone / WhatsApp</label><input id="phone" name="phone" type="tel" required autocomplete="tel"><span class="hint">Avec l'indicatif, par exemple +1 809 123 4567.</span></div>
             </div>
-            <div class="form-grid" data-for="businesses">
+            <div class="form-grid" data-for="business">
               <div class="field"><label for="company_name">Nom de l'entreprise</label><input id="company_name" name="company_name" type="text" required></div>
               <div class="field"><label for="activity_sector">Secteur d'activité</label><input id="activity_sector" name="activity_sector" type="text" required></div>
-              <div class="field"><label for="phone_number">Téléphone / WhatsApp</label><input id="phone_number" name="phone_number" type="tel" required><span class="hint">Avec l'indicatif, par exemple +1 809 123 4567.</span></div>
+              <div class="field"><label for="phone-b">Téléphone / WhatsApp</label><input id="phone-b" name="phone" type="tel" required><span class="hint">Avec l'indicatif, par exemple +1 809 123 4567.</span></div>
               <div class="field"><label for="full_address">Adresse</label><input id="full_address" name="full_address" type="text" required></div>
               <div class="field full"><label for="company_description">Présentation</label><textarea id="company_description" name="company_description" required maxlength="2000"></textarea></div>
             </div>
@@ -51,7 +57,7 @@
             <h2>Mot de passe</h2>
             <div class="form-grid">
               <div class="field"><label for="pw-current">Mot de passe actuel</label><div class="with-btn"><input id="pw-current" name="current" type="password" required autocomplete="current-password"><button type="button" class="icon-btn" data-toggle-password aria-label="Afficher le mot de passe"></button></div></div>
-              <div class="field"><label for="pw-next">Nouveau mot de passe</label><div class="with-btn"><input id="pw-next" name="next" type="password" required minlength="6" autocomplete="new-password"><button type="button" class="icon-btn" data-toggle-password aria-label="Afficher le mot de passe"></button></div></div>
+              <div class="field"><label for="pw-next">Nouveau mot de passe</label><div class="with-btn"><input id="pw-next" name="next" type="password" required minlength="8" autocomplete="new-password"><button type="button" class="icon-btn" data-toggle-password aria-label="Afficher le mot de passe"></button></div></div>
             </div>
             <div class="notice" id="password-notice" hidden></div>
             <div class="row-end"><button type="submit" class="btn btn-outline">Changer le mot de passe</button></div>
