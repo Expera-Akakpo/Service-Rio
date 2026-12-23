@@ -1,146 +1,54 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription Entreprise - Service Rio</title>
-    <link rel="icon" type="image/x-icon" href="img/favicon_io/favicon.ico">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="theme.css">
-    <link rel="stylesheet" href="register-business.css">
-    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compte entreprise | Service Rio</title>
+  <meta name="description" content="Ouvrez la page de votre entreprise sur Service Rio.">
+  <meta property="og:title" content="Compte entreprise | Service Rio">
+  <meta property="og:description" content="Ouvrez la page de votre entreprise sur Service Rio.">
+  <meta property="og:image" content="img/logo.jpg">
+  <link rel="icon" href="img/favicon_io/favicon.ico">
+  <link rel="apple-touch-icon" href="img/favicon_io/apple-touch-icon.png">
+  <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <script defer src="vendor/supabase.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/core.js"></script>
+  <script defer src="js/products.js"></script>
+  <script defer src="js/layout.js"></script>
+  <script defer src="js/pages/register-business.js"></script>
 </head>
 <body>
-    <!-- form -->
-    <div class="dropup theme-toggle">
-        <button class="btn btn-outline-primary rounded-circle" type="button" id="themeDropdown" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
-        <!-- <button class="btn btn-outline-primary dropdown-toggle rounded-circle" type="button" id="themeDropdown" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false"> -->
-            <span class="theme-icon active" data-theme="light"><i class="fas fa-sun"></i></span>
-            <span class="theme-icon" data-theme="dark"><i class="fas fa-moon"></i></span>
-            <span class="theme-icon" data-theme="auto"><i class="fas fa-circle-half-stroke"></i></span>
-        </button>
-        <ul class="dropdown-menu" aria-labelledby="themeDropdown">
-            <li><a class="dropdown-item theme-option" href="#" data-theme="light">Clair</a></li>
-            <li><a class="dropdown-item theme-option" href="#" data-theme="dark">Sombre</a></li>
-            <li><a class="dropdown-item theme-option" href="#" data-theme="auto">Auto</a></li>
-        </ul>
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="narrow">
+      <div class="page-head"><div><h1>Ouvrir un compte entreprise</h1><p>Votre page affiche votre logo, votre présentation et vos annonces. La publication demande un <a class="link" href="abonnement.html">abonnement</a> dès 1 $ US par mois.</p></div></div>
+      <form class="stack" id="business-form" novalidate>
+        <section class="panel"><h2>Entreprise</h2><div class="form-grid">
+          <div class="field"><label for="company_name">Nom de l'entreprise</label><input id="company_name" name="company_name" type="text" required autocomplete="organization"></div>
+          <div class="field"><label for="registration_number">Numéro d'enregistrement</label><input id="registration_number" name="registration_number" type="text" required><span class="hint">RNC, RCCM, SIRET ou équivalent.</span></div>
+          <div class="field"><label for="activity_sector">Secteur d'activité</label><input id="activity_sector" name="activity_sector" type="text" required placeholder="Ex. Climatisation"></div>
+          <div class="field"><label for="full_address">Adresse complète</label><input id="full_address" name="full_address" type="text" required autocomplete="street-address"></div>
+          <div class="field full"><label for="company_description">Présentation</label><textarea id="company_description" name="company_description" required maxlength="2000"></textarea></div>
+          <div class="field full"><label for="logo">Logo (facultatif)</label><input id="logo" name="logo" type="file" accept="image/*"></div>
+        </div></section>
+        <section class="panel"><h2>Représentant</h2><div class="form-grid">
+          <div class="field"><label for="representative_name">Nom et prénom</label><input id="representative_name" name="representative_name" type="text" required autocomplete="name"></div>
+          <div class="field"><label for="representative_role">Fonction</label><input id="representative_role" name="representative_role" type="text" required placeholder="Ex. Gérant"></div>
+        </div></section>
+        <section class="panel"><h2>Compte</h2><div class="form-grid">
+          <div class="field"><label for="phone">Téléphone / WhatsApp</label><input id="phone" name="phone" type="tel" required autocomplete="tel"><span class="hint">Avec l'indicatif, par exemple +1 809 123 4567.</span></div>
+          <div class="field"><label for="email">E-mail professionnel</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="password">Mot de passe</label><div class="with-btn"><input id="password" name="password" type="password" required minlength="6" autocomplete="new-password"><button type="button" class="icon-btn" data-toggle-password aria-label="Afficher le mot de passe"></button></div></div>
+        </div></section>
+        <div class="notice" id="notice" hidden></div>
+        <div class="row-end"><a class="btn btn-ghost" href="login.html">J'ai déjà un compte</a><button type="submit" class="btn btn-primary">Créer le compte</button></div>
+      </form>
     </div>
-
-    <div class="container">
-        <div class="row d-flex justify-content-center align-items-center">
-            <div class="col-md-10 col-lg-8">
-                <div class="auth-container">
-                    <h2>Inscription pour les entreprises</h2>
-                    <form id="business-register-form" novalidate>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <h5><i class="fas fa-file-alt"></i> Informations légales</h5>
-                                <div class="form-group">
-                                    <label for="company-name">Nom de l’entreprise :</label>
-                                    <input type="text" id="company-name" required>
-                                    <div class="error" id="company-name-error"></div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="registration-number">Numéro d’enregistrement (RCCM, SIRET...) :</label>
-                                    <input type="text" id="registration-number" required>
-                                    <div class="error" id="registration-number-error"></div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <h5><i class="fas fa-building"></i> Infos générales</h5>
-                                <div class="form-group">
-                                    <label for="full-address">Adresse complète :</label>
-                                    <input type="text" id="full-address" required>
-                                    <div class="error" id="full-address-error"></div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="activity-sector">Secteur d’activité :</label>
-                                    <input type="text" id="activity-sector" required>
-                                    <div class="error" id="activity-sector-error"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="company-description">Description de l'entreprise :</label>
-                            <textarea id="company-description" rows="3" required></textarea>
-                            <div class="error" id="company-description-error"></div>
-                        </div>
-                        <hr>
-
-                        <div class="row">
-                            <div class="col-md-6">
-                                <h5><i class="fas fa-user-tie"></i> Représentant</h5>
-                                <div class="form-group">
-                                    <label for="representative-name">Nom et prénom :</label>
-                                    <input type="text" id="representative-name" required>
-                                    <div class="error" id="representative-name-error"></div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="representative-role">Fonction (ex: Gérant) :</label>
-                                    <input type="text" id="representative-role" required>
-                                    <div class="error" id="representative-role-error"></div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <h5><i class="fas fa-address-book"></i> Contact & Logo</h5>
-                                <div class="form-group">
-                                    <label for="phone-number">Numéro de téléphone (avec indicatif du pays) :</label>
-                                    <input type="tel" id="phone-number" required>
-                                    <div class="error" id="phone-number-error"></div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="logo">Logo (max 2 Mo) :</label>
-                                    <input type="file" id="logo" accept="image/*">
-                                    <div class="error" id="logo-error"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <hr>
-
-                        <h5><i class="fas fa-lock"></i> Compte</h5>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="email">Adresse e-mail professionnelle :</label>
-                                    <input type="email" id="email" required>
-                                    <div class="error" id="email-error"></div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group password-container">
-                                    <label for="password">Mot de passe :</label>
-                                    <input type="password" id="password" required>
-                                    <i class="fas fa-eye toggle-password" id="toggle-password"></i>
-                                    <div class="error" id="password-error"></div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <button type="submit" class="submit-btn mb-2" id="submit-btn">Créer le compte entreprise</button>
-                        <a href="login.html" style="text-decoration: none !important;">
-                            <button type="button" class="btn btn-outline-primary" style="width: 100%; font-size: 1.1rem; border-radius: 10px;">
-                                Annuler
-                            </button>
-                        </a>
-                        
-                        <div id="loading-message">Création du compte en cours...</div>
-                        <div id="error-message" class="error text-center mt-2"></div>
-                        <div id="success-message" class="success"></div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="global.js"></script>
-    <script src="theme.js"></script>
-    <script src="register-business.js"></script> 
+  </main>
+  <footer id="site-footer"></footer>
 </body>
 </html>

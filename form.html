@@ -1,237 +1,61 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Service Rio</title>
-    <link rel="icon" type="image/x-icon" href="img/favicon_io/favicon.ico">
-    
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="theme.css">
-    <link rel="stylesheet" href="form.css">
-    <link rel="stylesheet" href="messager.css">
-     <!-- Font Awesome pour les icônes -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <!-- CSS personnalisé -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publier une annonce | Service Rio</title>
+  <meta name="description" content="Publiez votre annonce.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/favicon_io/favicon.ico">
+  <link rel="apple-touch-icon" href="img/favicon_io/apple-touch-icon.png">
+  <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <script defer src="vendor/supabase.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/core.js"></script>
+  <script defer src="js/products.js"></script>
+  <script defer src="js/layout.js"></script>
+  <script defer src="js/pages/publish.js"></script>
 </head>
-<body>
-    <!-- form -->
-    <div class="dropup theme-toggle">
-        <button class="btn btn-outline-primary rounded-circle" type="button" id="themeDropdown" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
-        <!-- <button class="btn btn-outline-primary dropdown-toggle rounded-circle" type="button" id="themeDropdown" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false"> -->
-            <span class="theme-icon active" data-theme="light"><i class="fas fa-sun"></i></span>
-            <span class="theme-icon" data-theme="dark"><i class="fas fa-moon"></i></span>
-            <span class="theme-icon" data-theme="auto"><i class="fas fa-circle-half-stroke"></i></span>
-        </button>
-        <ul class="dropdown-menu" aria-labelledby="themeDropdown">
-            <li><a class="dropdown-item theme-option" href="#" data-theme="light">Clair</a></li>
-            <li><a class="dropdown-item theme-option" href="#" data-theme="dark">Sombre</a></li>
-            <li><a class="dropdown-item theme-option" href="#" data-theme="auto">Auto</a></li>
-        </ul>
+<body data-page="publish">
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="narrow">
+      <div class="page-head"><div><h1 id="title">Publier une annonce</h1><p>Elle est visible dès la validation. Vous pourrez la modifier à tout moment.</p></div></div>
+      <div id="gate"></div>
+      <form class="stack" id="ad-form" novalidate hidden>
+        <section class="panel stack">
+          <h2>Photos et vidéos</h2>
+          <p class="muted">3 photos et 2 vidéos au maximum. Les photos trop lourdes sont réduites automatiquement ; une vidéo ne doit pas dépasser 1 Mo.</p>
+          <div class="media-list"><div class="media-list" id="media-list"></div><label class="media-add" id="media-add"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5h6" /><path d="M19 2v6" /><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /><circle cx="9" cy="9" r="2" /></svg>Ajouter<input class="sr" id="media-input" type="file" accept="image/*,video/*" multiple></label></div>
+          <p class="field-error" id="media-error"></p>
+        </section>
+        <section class="panel">
+          <h2>Votre annonce</h2>
+          <div class="form-grid">
+            <div class="field full"><label for="name">Titre</label><input id="name" name="name" type="text" required maxlength="120" placeholder="Ex. Moto Honda 125, très bon état"></div>
+            <div class="field"><label for="type">Catégorie</label><select id="type" name="type" required></select></div>
+            <div class="field"><label for="sub">Sous-catégorie</label><select id="sub" name="sub" required disabled></select></div>
+            <div class="field"><label for="price" id="price-label">Prix (RD$)</label><input id="price" name="price" type="number" min="0" step="0.01" inputmode="decimal" required><span class="hint">Mettez 0 pour afficher « Prix à discuter ».</span></div>
+            <div class="field full"><label for="description">Description</label><textarea id="description" name="description" required maxlength="5000" placeholder="État, dimensions, conditions, horaires"></textarea></div>
+          </div>
+        </section>
+        <section class="panel"><h2>Villes</h2><div class="city-grid" id="cities"></div><p class="field-error" id="cities-error"></p></section>
+        <section class="panel stack">
+          <h2>Comment vous contacter</h2>
+          <p class="muted">Le chat Service Rio est toujours proposé. Les coordonnées ajoutées ici sont visibles de tous.</p>
+          <label class="check"><input type="checkbox" name="useWhatsapp">WhatsApp</label>
+          <div class="field"><label for="whatsapp">Numéro WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" placeholder="+1 809 123 4567"></div>
+          <label class="check"><input type="checkbox" name="useEmail">E-mail</label>
+          <div class="field"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email"></div>
+        </section>
+        <div class="notice" id="notice" hidden></div>
+        <div class="row-end"><a class="btn btn-ghost" href="profile.html">Annuler</a><button type="submit" class="btn btn-primary">Publier l'annonce</button></div>
+      </form>
     </div>
-
-
-    <div class="container-fluid d-flex justify-content-center pt-5 pb-5">
-        
-        <div class="row">
-            <p class="text-center mb-5" style="color: black; font-size: 50px;">Publier un Produit</p>
-            <div class="col-sm-6">
-                <form id="product-form" class="form-section">
-                    <label for="name">Nom du produit</label>
-                    <input type="text" id="name" class="formChamp" required>
-                    <div id="name-error" class="error"></div>
-
-                    <label for="type">Type</label>
-                    <select id="type" class="formChamp" required>
-                        <option value="">Sélectionnez un type</option>
-                        <option value="Acheter et vendre">Acheter et vendre</option>
-                        <option value="Autos et véhicules">Autos et véhicules</option>
-                        <option value="Immobilier">Immobilier</option>
-                        <option value="Emplois">Emplois</option>
-                    </select>
-                    <div id="type-error" class="error"></div>
-
-                    <label for="sub_type">Sous-type</label>
-                    <select id="sub_type" class="formChamp" required disabled>
-                        <option value="">Sélectionnez un sous-type</option>
-                    </select>
-                    <div id="sub_type-error" class="error"></div>
-
-                    <label for="price">Prix (₱)</label>
-                    <input type="number" id="price" step="0.01" min="0" class="formChamp" required>
-                    <div id="price-error" class="error"></div>
-
-                    <label for="description">Description</label>
-                    <textarea id="description" class="formChamp" required></textarea>
-                    <div id="description-error" class="error"></div>
-
-                    <div class="cities-section">
-                        <label for="cities">Villes</label>
-                        <div id="cities-error" class="error"></div>
-                        <div class="dropdown formChamp">
-                            <button class="btn dropdown-toggle select-ville" type="button" id="citiesDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                                Sélectionner les villes
-                            </button>
-                            <ul class="dropdown-menu formChamp" aria-labelledby="citiesDropdown">
-                                <li class="form-check d-flex align-items-center">
-                                    <input class="form-check-input" type="checkbox" name="cities" value="Santo Domingo" id="city-santo-domingo">
-                                    <label class="form-check-label" for="city-santo-domingo">&nbsp;Santo Domingo</label>
-                                </li>
-                                <li class="form-check d-flex align-items-center">
-                                    <input class="form-check-input" type="checkbox" name="cities" value="Santiago" id="city-santiago">
-                                    <label class="form-check-label" for="city-santiago">&nbsp;Santiago</label>
-                                </li>
-                                <li class="form-check d-flex align-items-center">
-                                    <input class="form-check-input" type="checkbox" name="cities" value="Puerto Plata" id="city-puerto-plata">
-                                    <label class="form-check-label" for="city-puerto-plata">&nbsp;Puerto Plata</label>
-                                </li>
-                                <li class="form-check d-flex align-items-center">
-                                    <input class="form-check-input" type="checkbox" name="cities" value="La Romana" id="city-la-romana">
-                                    <label class="form-check-label" for="city-la-romana">&nbsp;La Romana</label>
-                                </li>
-                                <li class="form-check d-flex align-items-center">
-                                    <input class="form-check-input" type="checkbox" name="cities" value="San Pedro de Macorís" id="city-san-pedro">
-                                    <label class="form-check-label" for="city-san-pedro">&nbsp;San Pedro de Macorís</label>
-                                </li>
-                                <li class="form-check d-flex align-items-center">
-                                    <input class="form-check-input" type="checkbox" name="cities" value="Higüey" id="city-higuey">
-                                    <label class="form-check-label" for="city-higuey">&nbsp;Higüey</label>
-                                </li>
-                                <li class="form-check d-flex align-items-center">
-                                    <input class="form-check-input" type="checkbox" name="cities" value="La Vega" id="city-la-vega">
-                                    <label class="form-check-label" for="city-la-vega">&nbsp;La Vega</label>
-                                </li>
-                                <li class="form-check d-flex align-items-center">
-                                    <input class="form-check-input" type="checkbox" name="cities" value="Barahona" id="city-barahona">
-                                    <label class="form-check-label" for="city-barahona">&nbsp;Barahona</label>
-                                </li>
-                                <li class="form-check d-flex align-items-center">
-                                    <input class="form-check-input" type="checkbox" name="cities" value="Bonao" id="city-bonao">
-                                    <label class="form-check-label" for="city-bonao">&nbsp;Bonao</label>
-                                </li>
-                                <li class="form-check d-flex align-items-center">
-                                    <input class="form-check-input" type="checkbox" name="cities" value="San Cristóbal" id="city-san-cristobal">
-                                    <label class="form-check-label" for="city-san-cristobal">&nbsp;San Cristóbal</label>
-                                </li>
-
-                                <li class="form-check d-flex align-items-center">
-                                    <input class="form-check-input" type="checkbox" name="cities" value="San Francisco de Macorís" id="city-san-francisco">
-                                    <label class="form-check-label" for="city-san-francisco">&nbsp;San Francisco de Macorís</label>
-                                </li>
-                                <li class="form-check d-flex align-items-center">
-                                    <input class="form-check-input" type="checkbox" name="cities" value="Pedernales" id="city-pedernales">
-                                    <label class="form-check-label" for="city-pedernales">&nbsp;Pedernales</label>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="contact-section">
-                        <label>Moyens de contact</label>
-                        <div id="contact-error" class="error"></div>
-                        <div class="form-check d-flex align-items-center">
-                            <input class="form-check-input" type="checkbox" id="contact-whatsapp" name="contact" value="whatsapp">
-                            <label class="form-check-label" for="contact-whatsapp">&nbsp;WhatsApp</label>
-                        </div>
-                        <input class="champcontact" type="tel" id="whatsapp-number" placeholder="Numéro WhatsApp (ex. +18091234567)" disabled>
-                        <div id="whatsapp-number-error" class="error"></div>
-                        <div class="form-check d-flex align-items-center">
-                            <input class="form-check-input" type="checkbox" id="contact-email" name="contact" value="email">
-                            <label class="form-check-label" for="contact-email">&nbsp;Email</label>
-                        </div>
-                        <input class="champcontact" type="email" id="contact-email-address" placeholder="Adresse email" disabled>
-                        <div id="contact-email-error" class="error"></div>
-                    </div>
-
-                    <div class="upload-section">
-                        <label>Fichiers multimédias (max 3 images, 2 vidéos, < 1000 Ko chacun) :</label>
-                        <label for="media" class="custom-file-upload"><i class="fas fa-upload"></i> Choisir fichiers</label>
-                        <input type="file" id="media" accept="image/*,video/*" multiple required>
-                        <input type="hidden" id="media-types" name="media-types">
-                        <span id="media-name" class="file-name">Aucun fichier sélectionné</span>
-                        <div id="media-error" class="error"></div>
-                    </div>
-
-                    <div>&nbsp; &nbsp;</div>
-                    <div class="d-flex justify-content-center">
-                        <button type="submit" class="btn btn-primary">Publier</button>
-                        <div>&nbsp; &nbsp;</div>
-                        <a href="profile.html">
-                        <button class="btn btn-outline-primary" type="button">
-                            Annuler
-                        </button>
-                    </a>
-                    </div>
-                    
-                    <div id="form-message" class="success"></div>
-                </form>
-            </div>
-            <div class="col-sm-6 align-items-center d-flex">
-                <img src="img/logo.jpg" alt="" class="img-fluid">
-            </div>
-        </div>
-        
-        
-    </div>
-
-    <!-- BOUTON FLOTTANT POUR LE CHAT -->
-    <div id="chat-toggle-button" class="fixed bottom-5 left-3 bg-blue-600 text-white w-16 h-16 rounded-full flex items-center justify-center cursor-pointer shadow-lg hover:bg-blue-700 transition-transform transform hover:scale-110">
-        <i class="fas fa-comments text-2xl"></i>
-        <span id="unread-indicator" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center hidden"></span>
-    </div>
-
-    <!-- BARRE LATERALE DE MESSAGERIE -->
-    <div id="messaging-sidebar" class="messaging fixed top-0 right-0 h-full w-full md:w-[400px] lg:w-[450px] bg-white shadow-xl transform translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col" style="z-index: 1000;">
-        
-        <!-- Contenu principal de la messagerie -->
-        <div class="flex-grow flex flex-col overflow-hidden">
-            
-            <!-- VUE 1: LISTE DES CONVERSATIONS -->
-            <div id="conversation-list-view" class="flex flex-col h-full">
-                <!-- Entête de la liste -->
-                <div class="flex items-center justify-between p-3 border-b border-gray-200 flex-shrink-0 headDiscussion">
-                    <h2 class="text-xl font-bold">Discussions</h2>
-                    <button id="close-chat-sidebar" class="p-2 text-gray-500 hover:text-gray-800">
-                        <i class="fas fa-times text-xl"></i>
-                    </button>
-                </div>
-                <!-- La liste elle-même (avec scrolling) -->
-                <div class="conversation-list flex-grow overflow-y-auto" id="conversation-list">
-                    <!-- Les conversations seront chargées ici par JS -->
-                </div>
-            </div>
-            
-            <!-- VUE 2: CONVERSATION ACTIVE (initialement cachée) -->
-            <div id="chat-view" class="flex-grow flex-col h-full hidden">
-                <div class="chat-header flex items-center flex-shrink-0" id="chat-header">
-                    <button id="back-to-list-btn" class="text-gray-600 hover:text-gray-900 p-2 mr-2 rounded-full">
-                        <i class="fas fa-arrow-left fa-arrow-leftDiscussion"></i>
-                    </button>
-                    <!-- L'entête du chat sera chargé ici -->
-                </div>
-                <div class="chat-messages flex-grow overflow-y-auto" id="message-list">
-                    <!-- Les messages seront chargés ici -->
-                </div>
-                <form class="message-form flex items-center gap-3 flex-shrink-0" id="message-form">
-                    <textarea id="message-content" placeholder="Votre message..." required rows="1" class="flex-1 message-content"></textarea>
-                    <button type="submit" class="flex-shrink-0"><i class="fas fa-paper-plane"></i></button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="global.js"></script>
-    <script src="form.js"></script>
-    <script src="theme.js"></script>
-
-    <!-- <script src="messager.js"></script> -->
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+  </main>
+  <footer id="site-footer"></footer>
 </body>
 </html>
